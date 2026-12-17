@@ -1,0 +1,64 @@
+<?php
+require __DIR__ . '/lib.php';
+intestazioni();
+$i = imp(); $in = insegna(); $io = clienteOra();
+$dati = ['servizi' => $i['servizi'], 'telefono' => $i['telefono'], 'io' => $io ? ['nome' => $io['nome'], 'comune' => $io['comune']] : null];
+$ld = ['@context' => 'https://schema.org', '@type' => 'HealthAndBeautyBusiness', 'name' => $i['nome'], 'url' => base() . '/', 'description' => 'Massaggi a domicilio riservati alle donne', 'areaServed' => array_map(fn($c) => ['@type' => 'City', 'name' => $c], COMUNI), 'sameAs' => array_values(array_filter([$i['instagram'], $i['facebook']]))] + ($i['telefono'] ? ['telephone' => '+' . $i['telefono']] : []);
+$j = fn($x) => json_encode($x, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
+$msg = wa($i['telefono'], 'Buongiorno, vorrei informazioni sui massaggi a domicilio.');
+?><!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title><?= h($i['nome']) ?></title>
+<meta name="description" content="Massaggi a domicilio solo per donne, a Ravenna e in provincia. Scegli la zona del corpo, il giorno e l’ora e prenota online.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123524">
+<?php if ($i['esempio']): ?><meta name="robots" content="noindex">
+<?php endif ?><meta property="og:title" content="<?= h($i['nome']) ?>"><meta property="og:description" content="Massaggi a domicilio solo per donne, a Ravenna e provincia."><meta property="og:image" content="<?= base() ?>/img/banner.jpg">
+<link rel="canonical" href="<?= base() ?>/"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-title" content="Massaggi">
+<link rel="stylesheet" href="<?= ver('assets/site.css') ?>">
+<script type="application/ld+json"><?= $j($ld) ?></script></head><body>
+<main><section id="cercasez">
+<div class="ban"><div class="vid"><video id="bv" src="img/banner.mp4" poster="img/banner.jpg" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video></div>
+<header><div class="top"><b><?= h($i['nome']) ?></b><div><button id="inst" aria-label="Installa l’app"><?= icona('giu') ?></button><a href="c.php" aria-label="La mia pagina"><?= icona('io') ?><?= $io ? h(explode(' ', $io['nome'])[0]) : 'Entra' ?></a></div></div>
+<div class="insegna <?= $in['aperto'] ? 'aperto' : 'chiuso' ?>" id="insegna" role="status"><div class="palo"></div><div><div class="neon"><?= $in['aperto'] ? 'APERTO' : 'CHIUSO' ?></div><div class="ore-luce"><?= h($in['oggi']) ?></div><small><?= h($in['testo']) ?></small></div></div></header>
+<div class="ask"><h1>Dove senti tensione?</h1><p class="per">Massaggi a domicilio, solo per donne.</p>
+<div class="cta"><button class="btn lucido" data-apri><?= icona('cal') ?>Prenota ora</button><button id="pausa" aria-label="Ferma il video"><?= icona('pau') ?></button></div>
+<div class="cerca"><form class="box" id="fcerca" role="search"><?= icona('cerca') ?><input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Cerca un massaggio" placeholder="Cervicale, gambe, relax"><button type="button" id="qx" aria-label="Cancella la ricerca" hidden><?= icona('x') ?></button></form><div id="sugg" hidden></div></div></div></div>
+<div class="prato"></div>
+<div class="mos" id="mos"><?php readfile(__DIR__ . '/figura.svg') ?><svg id="lin" aria-hidden="true"></svg><div id="zone"></div><div class="prato"></div></div>
+<div class="esito"><span id="conta" aria-live="polite"></span><a class="btn lucido" href="#massaggi">Vedi</a></div></section>
+
+<section class="sec" id="massaggi"><h2 id="titm">Tutti i massaggi</h2><div class="filtri" id="durate" role="group" aria-label="Durata"></div><ul id="lista-m"></ul>
+<?php if ($i['esempio']): ?><p class="nota">Massaggi, prezzi, orari e premio sono di esempio.</p><?php endif ?></section>
+
+<section class="sec tessera"><h2>Dieci massaggi, un regalo</h2><p style="margin-top:12px;max-width:56ch">Ogni massaggio fatto aggiunge una foglia alla tua tessera. Dalla quinta ti avviso su WhatsApp. Alla decima ricevi <?= h($i['premio']) ?>.</p>
+<ul class="bolli" aria-label="Esempio di tessera con quattro foglie"><?php for ($k = 1; $k <= 10; $k++) echo '<li class="' . ($k < 5 ? 'si' : '') . ($k === 10 ? ' dono' : '') . '">' . ($k < 5 ? icona('foglia') : ($k === 10 ? icona('dono') : $k)) . '</li>' ?></ul>
+<p style="margin-top:22px"><a class="btn" href="c.php"><?= $io ? 'Apri la mia tessera' : 'Registrati con nome e numero' ?></a></p></section>
+
+<section class="sec verde" id="chi" style="margin-top:0"><h2>Prima infermiera, oggi massaggiatrice</h2><p>Ho lavorato come infermiera, accanto alle persone e ai loro tempi. Nei massaggi porto la stessa attenzione: ascolto prima di cominciare, mani pulite, e mi fermo quando me lo chiedi.</p>
+<ul><li><b>Prima</b>Due parole su come stai e su cosa preferisci evitare.</li><li><b>Durante</b>Scegli tu la pressione. Resti sempre coperta, tranne la zona trattata.</li><li><b>Dopo</b>Qualche minuto di calma prima di rialzarti.</li></ul></section><div class="prato"></div>
+
+<section class="sec"><h2>Vengo a casa tua, a Ravenna e in provincia</h2><p class="com"><?= h(implode(', ', COMUNI)) ?>.</p></section>
+<section class="sec"><h2 style="margin-bottom:12px">Prima di prenotare</h2>
+<details><summary>A chi è riservato il servizio?</summary><p>Solo alle donne, e solo a domicilio.</p></details>
+<details><summary>Come si conferma l’appuntamento?</summary><p>Scegli massaggio, giorno e ora. La richiesta mi arriva subito e l’orario resta bloccato per te. Ti confermo io su WhatsApp.</p></details>
+<details><summary>Come entro nella mia pagina?</summary><p>Ti registri con nome e numero. Ricevi su WhatsApp una password temporanea e al primo accesso scegli la tua.</p></details>
+<details><summary>Cosa devo preparare a casa?</summary><p>Una stanza calda, un asciugamano grande e un po’ di spazio libero. Al resto ci accordiamo su WhatsApp.</p></details>
+<details><summary>Quando è meglio sentire prima il medico?</summary><p>Con febbre, gravidanza, trombosi o problemi di circolazione, fratture o interventi recenti, ferite, terapie oncologiche, o un dolore forte e improvviso. Questi sono massaggi per il benessere: non sostituiscono visite, cure o fisioterapia.</p></details></section>
+<section class="sec"><h2>Seguimi e scrivimi</h2><div class="soc"><a class="btn wa" target="_blank" rel="noopener" href="<?= h($msg) ?>"><?= icona('wa') ?>WhatsApp</a><?php foreach (['instagram' => 'ig', 'facebook' => 'fb'] as $k => $ic) if ($i[$k] || $i['esempio']) echo '<a class="btn" target="_blank" rel="noopener" href="' . h($i[$k] ?: "https://www.$k.com/") . '">' . icona($ic) . ucfirst($k) . '</a>' ?></div></section></main>
+<footer><p><?= h($i['nome']) ?>. Massaggi per il benessere, a domicilio e solo per donne.</p><a href="privacy.php">Privacy</a><a href="c.php">La mia pagina</a></footer>
+<a class="wafab" target="_blank" rel="noopener" href="<?= h($msg) ?>" aria-label="Scrivi su WhatsApp"><?= icona('wa') ?></a>
+<nav class="tab" aria-label="Menu"><a href="#cercasez"><?= icona('cerca') ?>Cerca</a><a href="#massaggi"><?= icona('lista') ?>Massaggi</a><button class="lucido" data-apri><?= icona('cal') ?>Prenota</button><a href="c.php"><?= icona('foglia') ?>Tessera</a></nav>
+
+<dialog id="pren" aria-labelledby="pt"><div class="dh"><h2 id="pt">Prenota</h2><button data-chiudi aria-label="Chiudi"><?= icona('x') ?></button></div>
+<ol class="passi" id="passi"><li>Massaggio</li><li>Quando</li><li>I tuoi dati</li></ol>
+<div class="corpo" id="p1"><div class="scelte" id="scelte"></div></div>
+<div class="corpo" id="p2" hidden><p class="riep" id="r2"></p><div class="cal" id="cal"></div><div class="ore" id="ore" aria-live="polite"></div><p class="er" id="e2" hidden></p><div class="pie"><button class="btn vuoto" data-passo="1">Indietro</button><button class="btn lucido" id="avanti" disabled>Continua</button></div></div>
+<form class="corpo" id="p3" hidden novalidate><p class="riep" id="r3"></p>
+<?php if (!$io): ?><div class="campo"><label class="lb" for="f-n">Nome</label><input class="in" id="f-n" autocomplete="name" maxlength="60"></div><div class="campo"><label class="lb" for="f-t">Numero WhatsApp</label><input class="in" id="f-t" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="333 000 0000"></div><?php endif ?>
+<div class="campo"><label class="lb" for="f-c">Comune</label><select class="in" id="f-c"><?php foreach (COMUNI as $c) echo '<option' . ($io && $io['comune'] === $c ? ' selected' : '') . '>' . h($c) . '</option>' ?></select></div>
+<div class="campo"><label class="lb" for="f-m">Messaggio, se vuoi</label><textarea class="in" id="f-m" maxlength="300" placeholder="Preferenze o domande, senza dati sulla salute"></textarea></div><input class="trap" id="f-s" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label class="spunta"><input type="checkbox" id="f-p"><span>Accetto che nome, numero e appuntamenti siano usati per gestire la prenotazione. <a href="privacy.php" target="_blank">Privacy</a></span></label>
+<p class="er" id="e3" hidden></p><div class="pie"><button type="button" class="btn vuoto" data-passo="2">Indietro</button><button class="btn lucido" id="manda">Invia la richiesta</button></div></form>
+<div class="corpo" id="p4" hidden><p class="riep" id="r4"></p><p>La richiesta è arrivata e l’orario è bloccato per te. Ricevi la conferma su WhatsApp<?= $io ? '' : ', insieme alla password per la tua pagina' ?>.</p><p style="margin-top:16px"><a class="btn wa" style="width:100%" id="scrivi" target="_blank" rel="noopener"><?= icona('wa') ?>Avvisa anche su WhatsApp</a></p><?php if ($io): ?><p style="margin-top:10px"><a class="btn vuoto" style="width:100%" href="c.php">Vedi i miei appuntamenti</a></p><?php endif ?></div></dialog>
+<dialog id="dinst" aria-labelledby="it"><div class="dh"><h2 id="it">Installa l’app</h2><button data-chiudi aria-label="Chiudi"><?= icona('x') ?></button></div><div class="corpo"><h3>iPhone</h3><ol><li>Apri questa pagina in Safari.</li><li>Tocca Condividi.</li><li>Scegli “Aggiungi alla schermata Home”.</li></ol><h3>Android</h3><ol><li>Apri questa pagina in Chrome.</li><li>Tocca il menu con i tre puntini.</li><li>Scegli “Installa app”.</li></ol></div></dialog>
+<script type="application/json" id="dati"><?= $j($dati) ?></script><script src="<?= ver('assets/site.js') ?>" defer></script></body></html>

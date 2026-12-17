@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="fig" viewBox="-20 -8 280 524" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Figura di donna di spalle. Le zone si scelgono con i pulsanti accanto.">
+<defs>
+<linearGradient id="pl" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f8d3b4"/><stop offset=".5" stop-color="#efbd98"/><stop offset="1" stop-color="#d7966f"/></linearGradient>
+<linearGradient id="pb" x1="50" x2="190" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f9d6b9"/><stop offset=".5" stop-color="#efbf9b"/><stop offset="1" stop-color="#d4926c"/></linearGradient>
+<linearGradient id="mg" x1="72" x2="168" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#a9d86a"/><stop offset=".5" stop-color="#86c24a"/><stop offset="1" stop-color="#55922f"/></linearGradient>
+<linearGradient id="lh" x1="168" x2="72" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2d5b43"/><stop offset="1" stop-color="#143527"/></linearGradient>
+<linearGradient id="lg" x1="72" x2="168" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2d5b43"/><stop offset="1" stop-color="#143527"/></linearGradient>
+<linearGradient id="ca" x1="95" x2="145" y1="10" y2="70" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7d4a33"/><stop offset="1" stop-color="#3d2119"/></linearGradient>
+<radialGradient id="gl"><stop offset="0" stop-color="#ffb21f" stop-opacity=".95"/><stop offset=".55" stop-color="#ffbe3d" stop-opacity=".7"/><stop offset="1" stop-color="#ffc95c" stop-opacity="0"/></radialGradient>
+<path id="bracc" d="M80 103 C70 106 66 116 65 130 C63 152 60 170 57 190 C53 212 50 232 48 252 C46 264 44 276 46 285 C47 291 52 292 54 286 C57 278 59 266 60 254 C65 234 70 214 73 194 C77 174 82 158 84 140 Z"/>
+<path id="gamb" d="M76 262 C75 300 84 334 89 362 C83 384 87 410 95 436 C99 450 100 462 99 474 L113 474 C113 460 114 446 116 430 C121 404 121 384 116 362 C119 330 120 300 120 262 Z"/>
+<path id="pied" d="M99 468 C98 478 94 486 89 492 C86 497 90 500 97 500 L111 500 C115 499 115 492 114 486 C113 480 113 474 113 468 Z"/>
+<path id="tors" d="M110 62 C111 74 111 82 107 88 C100 96 86 97 78 104 C74 112 78 128 83 142 C85 158 90 172 92 186 C92 204 80 218 77 240 L77 275 L163 275 L163 240 C160 218 148 204 148 186 C150 172 155 158 157 142 C162 128 166 112 162 104 C154 97 140 96 133 88 C129 82 129 74 130 62 Z"/>
+<clipPath id="cc"><ellipse cx="120" cy="40" rx="23" ry="37"/><path d="M82 101 C69 104 64 115 62 132 L58 168 C66 173 75 173 81 170 L88 140ZM158 101 C171 104 176 115 178 132 L182 168 C174 173 165 173 159 170 L152 140Z"/><use href="#tors"/><use href="#bracc"/><use href="#bracc" transform="matrix(-1 0 0 1 240 0)"/><use href="#gamb"/><use href="#gamb" transform="matrix(-1 0 0 1 240 0)"/><use href="#pied"/><use href="#pied" transform="matrix(-1 0 0 1 240 0)"/></clipPath>
+</defs>
+<ellipse cx="120" cy="500" rx="62" ry="8" fill="#3a3129" opacity=".35"/>
+<g id="corpo">
+<use href="#pied" fill="#efbf9b"/><use href="#pied" transform="matrix(-1 0 0 1 240 0)" fill="#d99c76"/>
+<use href="#gamb" transform="matrix(-1 0 0 1 240 0)" fill="url(#lh)"/><use href="#gamb" fill="url(#lg)"/>
+<path d="M99 466 C103 469 109 469 113 466 L113 476 C109 478 103 478 98 476ZM141 466 C137 469 131 469 127 466 L127 476 C131 478 137 478 142 476Z" fill="#efbf9b"/>
+<path d="M76 230 C75 250 75 262 76 276 L120 284 L164 276 C165 262 165 250 164 230Z" fill="url(#lg)"/>
+<path d="M120 250 V292 M93 362 q9 5 19 0 M128 362 q9 5 19 0" fill="none" stroke="#6fa287" stroke-width="1.300" stroke-linecap="round" opacity=".7"/>
+<use href="#bracc" fill="url(#pl)"/><use href="#bracc" transform="matrix(-1 0 0 1 240 0)" fill="#dc9d76"/>
+<path d="M110 62 C111 74 111 82 107 88 L97 98 H143 L133 88 C129 82 129 74 130 62Z" fill="url(#pb)"/>
+<path d="M107 88 C113 94 127 94 133 88 C130 82 129 76 130 64 L110 64 C111 76 110 82 107 88Z" fill="#c98560" opacity=".38"/>
+<path id="man" d="M82 101 C69 104 64 115 62 132 L58 168 C66 173 75 173 81 170 L88 140Z" fill="#a4d464"/><path d="M158 101 C171 104 176 115 178 132 L182 168 C174 173 165 173 159 170 L152 140Z" fill="#589531"/>
+<path d="M99 91 C91 97 83 99 77 103 C73 112 77 130 82 144 C85 160 88 174 88 188 C86 206 78 222 74 248 C100 257 140 257 166 248 C162 222 154 206 152 188 C152 174 155 160 158 144 C163 130 167 112 163 103 C157 99 149 97 141 91 C132 101 108 101 99 91Z" fill="url(#mg)"/>
+<path d="M99 91 C108 101 132 101 141 91 L143.500 93.500 C133 105 107 105 96.500 93.500Z" fill="#d3efad"/>
+<path d="M82 144 C85 152 86 160 86 168 M158 144 C155 152 154 160 154 168 M89 190 C96 200 104 205 112 206 M151 190 C144 200 138 204 131 206 M84 232 C92 226 98 222 102 215 M120 112 C119 140 121 170 120 200 M102 122 C107 130 107 140 104 150 M138 122 C133 130 133 140 136 150" fill="none" stroke="#3f7a22" stroke-width="1.500" stroke-linecap="round" opacity=".75"/>
+</g>
+<path d="M120 20 C101 20 96 36 98 52 C100 66 108 75 120 76 C132 75 140 66 142 52 C144 36 139 20 120 20Z" fill="url(#ca)"/>
+<path d="M120 2 C107 2 103 11 105 18 C107 26 133 26 135 18 C137 11 133 2 120 2Z" fill="url(#ca)"/>
+<path d="M104 36 C110 28 116 25 120 24 M102 50 C106 38 114 29 120 25 M112 70 C108 56 112 38 119 26 M136 36 C131 30 125 26 121 24 M138 52 C134 40 127 30 121 25 M128 70 C132 56 128 38 121 26 M109 14 C114 8 124 7 130 12 M110 19 C116 13 125 13 131 18" fill="none" stroke="#a9694a" stroke-width="1.100" stroke-linecap="round" opacity=".65"/>
+<path d="M106 22 C114 27 126 27 134 22" fill="none" stroke="#f4c352" stroke-width="2.600" stroke-linecap="round"/>
+<g id="luci" clip-path="url(#cc)"><ellipse data-l="testa" cx="120" cy="44" rx="26" ry="32"/><ellipse data-l="mani" cx="50" cy="272" rx="18" ry="26"/><ellipse data-l="mani" cx="190" cy="272" rx="18" ry="26"/><ellipse data-l="collo" cx="120" cy="82" rx="24" ry="20"/><ellipse data-l="spalle" cx="90" cy="112" rx="30" ry="21"/><ellipse data-l="spalle" cx="150" cy="112" rx="30" ry="21"/><ellipse data-l="schiena" cx="120" cy="146" rx="45" ry="42"/><ellipse data-l="lombari" cx="120" cy="200" rx="42" ry="28"/><ellipse data-l="braccia" cx="62" cy="200" rx="24" ry="90"/><ellipse data-l="braccia" cx="178" cy="200" rx="24" ry="90"/><ellipse data-l="gambe" cx="102" cy="388" rx="34" ry="90"/><ellipse data-l="gambe" cx="138" cy="388" rx="34" ry="90"/><ellipse data-l="piedi" cx="102" cy="488" rx="26" ry="24"/><ellipse data-l="piedi" cx="138" cy="488" rx="26" ry="24"/></g>
+<g fill="#000" fill-opacity="0" style="cursor:pointer"><rect data-z="testa" x="96" y="0" width="48" height="62"/><path data-z="mani" d="M34 250H70V298H34ZM170 250H206V298H170Z"/><rect data-z="collo" x="98" y="56" width="44" height="36"/><path data-z="spalle" d="M62 92H178V124H62Z"/><path data-z="schiena" d="M82 124H158V178H82Z"/><path data-z="lombari" d="M76 178H164V232H76Z"/><path data-z="braccia" d="M40 124H82V250H40ZM158 124H200V250H158Z"/><path data-z="gambe" d="M70 324H170V466H70Z"/><path data-z="piedi" d="M76 466H164V506H76Z"/></g>
+</svg>

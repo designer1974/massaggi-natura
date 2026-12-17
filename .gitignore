@@ -1,0 +1,4 @@
+dati/
+*.sqlite*
+config.php
+.DS_Store
