@@ -2,8 +2,10 @@ Options -Indexes
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule (^|/)(dati|\.git)(/|$) - [F,L]
-RewriteRule ^(lib\.php|README\.md|LEGGIMI\.txt|\.gitignore|test/.*)$ - [F,L]
+RewriteRule ^(lib\.php|luoghi\.php|README\.md|LEGGIMI\.txt|\.gitignore|test/.*)$ - [F,L]
 RewriteRule ^admin/?$ admin.php [L]
+RewriteRule ^sitemap\.xml$ mappa.php [L]
+RewriteRule ^(massaggi|massaggio)-([a-z0-9-]+)$ pagina.php?p=$1-$2 [L]
 RewriteCond %{HTTP_HOST} ^(www\.)?devoo\.it$ [NC]
 RewriteRule ^ https://m.devoo.it/ [R=302,L]
 RewriteCond %{HTTP_HOST} ^m\.devoo\.it$ [NC]

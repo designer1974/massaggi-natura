@@ -3,6 +3,7 @@
 Sito con prenotazioni, area cliente, tessera fedeltà e admin. PHP 8.1+ e SQLite, senza librerie esterne.
 
 - `index.php` sito pubblico, `c.php` area cliente, `admin.php` admin, `api.php` richieste, `lib.php` regole comuni.
+- `pagina.php` e `luoghi.php` pagine per Google (comuni e massaggi), `mappa.php` sitemap.
 - Il database si crea da solo in `~/massaggi-dati/`, fuori dal sito pubblico e fuori da GitHub. Fai una copia di quella cartella per il backup.
 - Password e cookie sono salvati solo come impronte. Nel repository non ci sono segreti.
 - Testi, prezzi, orari, numero WhatsApp e premio si cambiano dall'admin.

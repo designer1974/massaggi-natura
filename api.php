@@ -186,6 +186,7 @@ switch ($a) {
         foreach (['nome' => 60, 'premio' => 120] as $k => $m) if (isset($n[$k])) { $t = mb_substr(trim((string)$n[$k]), 0, $m); if ($t === '') errore('Nome e premio non possono essere vuoti.'); $v[$k] = $t; }
         if (isset($n['telefono'])) { $t = trim((string)$n['telefono']); $v['telefono'] = $t === '' ? '' : (telefono($t) ?? errore('Controlla il numero WhatsApp.')); }
         foreach (['instagram' => 'instagram.com', 'facebook' => 'facebook.com'] as $k => $d) if (isset($n[$k])) { $t = trim((string)$n[$k]); if ($t !== '' && !preg_match('~^https://([a-z]+\.)?' . preg_quote($d) . '/\S+$~i', $t)) errore("Il link deve iniziare con https://www.$d/"); $v[$k] = $t; }
+        if (isset($n['google'])) { $t = trim((string)$n['google']); if (preg_match('/content=["\']([^"\']+)/', $t, $m)) $t = $m[1]; if ($t !== '' && !preg_match('/^[\w-]{20,100}$/', $t)) errore('Il codice Google non sembra giusto. Copia tutto il tag.'); $v['google'] = $t; }
         if (isset($n['insegna']) && in_array($n['insegna'], ['auto', 'aperto', 'chiuso'], true)) $v['insegna'] = $n['insegna'];
         if (isset($n['esempio'])) $v['esempio'] = (bool)$n['esempio'];
         if (isset($n['pausa'])) $v['pausa'] = max(0, min(180, (int)$n['pausa']));

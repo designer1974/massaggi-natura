@@ -44,7 +44,7 @@ function adesso(): string { return date('Y-m-d H:i'); }
 function predefinite(): array {
     $g = [['09:00', '13:00'], ['15:00', '19:00']];
     return [
-        'nome' => 'Massaggi a Ravenna', 'telefono' => '', 'instagram' => '', 'facebook' => '', 'esempio' => true,
+        'nome' => 'Massaggi a Ravenna', 'telefono' => '', 'instagram' => '', 'facebook' => '', 'google' => '', 'esempio' => true,
         'orari' => [[], $g, $g, $g, $g, $g, [['09:00', '13:00']]], 'chiuso' => ['2026-12-25', '2026-12-26', '2027-01-01', '2027-01-06'],
         'insegna' => 'auto', 'pausa' => 30, 'giorni' => 30, 'premio' => 'un massaggio da 30 minuti in omaggio',
         'servizi' => [
@@ -173,5 +173,8 @@ function sessione(): void {
     $d = cartella() . '/sessioni'; if (!is_dir($d)) mkdir($d, 0700); session_save_path($d); ini_set('session.gc_maxlifetime', '28800');
     session_start();
 }
+function slugify(string $s): string { return trim(preg_replace('/[^a-z0-9]+/', '-', strtolower(strtr($s, ['’' => '-', 'à' => 'a', 'è' => 'e', 'é' => 'e', 'ì' => 'i', 'ò' => 'o', 'ù' => 'u', 'À' => 'a', 'È' => 'e']))), '-'); }
+function slugComune(string $c): string { return 'massaggi-' . slugify($c); }
+function slugServizio(array $s): string { return 'massaggio-' . $s['id']; }
 function icona(string $n): string { return '<svg class="i' . (in_array($n, ['wa', 'ig', 'fb']) ? ' pieno' : '') . '" aria-hidden="true"><use href="assets/icone.svg#' . $n . '"/></svg>'; }
 function ver(string $f): string { return $f . '?v=' . substr(md5_file(__DIR__ . '/' . $f), 0, 8); }

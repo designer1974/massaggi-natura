@@ -2,15 +2,16 @@
 require __DIR__ . '/lib.php';
 intestazioni();
 $i = imp(); $in = insegna(); $io = clienteOra();
-$dati = ['servizi' => $i['servizi'], 'telefono' => $i['telefono'], 'io' => $io ? ['nome' => $io['nome'], 'comune' => $io['comune']] : null];
-$ld = ['@context' => 'https://schema.org', '@type' => 'HealthAndBeautyBusiness', 'name' => $i['nome'], 'url' => base() . '/', 'description' => 'Massaggi a domicilio riservati alle donne', 'areaServed' => array_map(fn($c) => ['@type' => 'City', 'name' => $c], COMUNI), 'sameAs' => array_values(array_filter([$i['instagram'], $i['facebook']]))] + ($i['telefono'] ? ['telephone' => '+' . $i['telefono']] : []);
+$dati = ['comuni' => array_map(fn($c) => [$c, slugComune($c)], COMUNI), 'servizi' => $i['servizi'], 'telefono' => $i['telefono'], 'io' => $io ? ['nome' => $io['nome'], 'comune' => $io['comune']] : null];
+$ld = ['@context' => 'https://schema.org', '@type' => 'HealthAndBeautyBusiness', '@id' => base() . '/#attivita', 'image' => base() . '/img/banner.jpg', 'name' => $i['nome'], 'url' => base() . '/', 'description' => 'Massaggi a domicilio riservati alle donne', 'areaServed' => array_map(fn($c) => ['@type' => 'City', 'name' => $c], COMUNI), 'sameAs' => array_values(array_filter([$i['instagram'], $i['facebook']]))] + ($i['telefono'] ? ['telephone' => '+' . $i['telefono']] : []);
 $j = fn($x) => json_encode($x, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
 $msg = wa($i['telefono'], 'Buongiorno, vorrei informazioni sui massaggi a domicilio.');
 ?><!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
-<title><?= h($i['nome']) ?></title>
-<meta name="description" content="Massaggi a domicilio solo per donne, a Ravenna e in provincia. Scegli la zona del corpo, il giorno e l’ora e prenota online.">
+<title>Massaggi a domicilio a Ravenna e provincia, solo per donne</title>
+<meta name="description" content="Massaggio rilassante, schiena, collo, gambe e piedi a casa tua, a Ravenna, Faenza, Lugo, Cervia e in tutta la provincia. Solo per donne. Prenota online.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123524">
+<?php if ($i['google']): ?><meta name="google-site-verification" content="<?= h($i['google']) ?>"><?php endif ?>
 <?php if ($i['esempio']): ?><meta name="robots" content="noindex">
 <?php endif ?><meta property="og:title" content="<?= h($i['nome']) ?>"><meta property="og:description" content="Massaggi a domicilio solo per donne, a Ravenna e provincia."><meta property="og:image" content="<?= base() ?>/img/banner.jpg">
 <link rel="canonical" href="<?= base() ?>/"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-title" content="Massaggi">
@@ -20,7 +21,7 @@ $msg = wa($i['telefono'], 'Buongiorno, vorrei informazioni sui massaggi a domici
 <div class="ban"><div class="vid"><video id="bv" src="img/banner.mp4" poster="img/banner.jpg" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video></div>
 <header><div class="top"><b><?= h($i['nome']) ?></b><div><button id="inst" aria-label="Installa l’app"><?= icona('giu') ?></button><a href="c.php" aria-label="La mia pagina"><?= icona('io') ?><?= $io ? h(explode(' ', $io['nome'])[0]) : 'Entra' ?></a></div></div>
 <div class="insegna <?= $in['aperto'] ? 'aperto' : 'chiuso' ?>" id="insegna" role="status"><div class="palo"></div><div><div class="neon"><?= $in['aperto'] ? 'APERTO' : 'CHIUSO' ?></div><div class="ore-luce"><?= h($in['oggi']) ?></div><small><?= h($in['testo']) ?></small></div></div></header>
-<div class="ask"><h1>Dove senti tensione?</h1><p class="per">Massaggi a domicilio, solo per donne.</p>
+<div class="ask"><h1>Dove senti tensione?</h1><p class="per">Massaggi a domicilio per donne, a Ravenna e provincia.</p>
 <div class="cta"><button class="btn lucido" data-apri><?= icona('cal') ?>Prenota ora</button><button id="pausa" aria-label="Ferma il video"><?= icona('pau') ?></button></div>
 <div class="cerca"><form class="box" id="fcerca" role="search"><?= icona('cerca') ?><input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Cerca un massaggio" placeholder="Cervicale, gambe, relax"><button type="button" id="qx" aria-label="Cancella la ricerca" hidden><?= icona('x') ?></button></form><div id="sugg" hidden></div></div></div></div>
 <div class="prato"></div>
@@ -37,11 +38,12 @@ $msg = wa($i['telefono'], 'Buongiorno, vorrei informazioni sui massaggi a domici
 <section class="sec verde" id="chi" style="margin-top:0"><h2>Prima infermiera, oggi massaggiatrice</h2><p>Ho lavorato come infermiera, accanto alle persone e ai loro tempi. Nei massaggi porto la stessa attenzione: ascolto prima di cominciare, mani pulite, e mi fermo quando me lo chiedi.</p>
 <ul><li><b>Prima</b>Due parole su come stai e su cosa preferisci evitare.</li><li><b>Durante</b>Scegli tu la pressione. Resti sempre coperta, tranne la zona trattata.</li><li><b>Dopo</b>Qualche minuto di calma prima di rialzarti.</li></ul></section><div class="prato"></div>
 
-<section class="sec"><h2>Vengo a casa tua, a Ravenna e in provincia</h2><p class="com"><?= h(implode(', ', COMUNI)) ?>.</p></section>
+<section class="sec"><h2>Vengo a casa tua, a Ravenna e in provincia</h2><p class="luoghi"><?php foreach (COMUNI as $c) echo '<a href="' . slugComune($c) . '">' . h($c) . '</a>' ?></p><p style="margin-top:16px"><a href="massaggi-provincia-di-ravenna">Tutte le zone e le frazioni</a></p></section>
 <section class="sec"><h2 style="margin-bottom:12px">Prima di prenotare</h2>
 <details><summary>A chi è riservato il servizio?</summary><p>Solo alle donne, e solo a domicilio.</p></details>
 <details><summary>Come si conferma l’appuntamento?</summary><p>Scegli massaggio, giorno e ora. La richiesta mi arriva subito e l’orario resta bloccato per te. Ti confermo io su WhatsApp.</p></details>
 <details><summary>Come entro nella mia pagina?</summary><p>Ti registri con nome e numero. Ricevi su WhatsApp una password temporanea e al primo accesso scegli la tua.</p></details>
+<details><summary>Fai massaggi terapeutici?</summary><p>No, faccio massaggi per il benessere. <a href="massaggio-terapeutico-ravenna">Ecco la differenza e a chi rivolgersi</a>.</p></details>
 <details><summary>Cosa devo preparare a casa?</summary><p>Una stanza calda, un asciugamano grande e un po’ di spazio libero. Al resto ci accordiamo su WhatsApp.</p></details>
 <details><summary>Quando è meglio sentire prima il medico?</summary><p>Con febbre, gravidanza, trombosi o problemi di circolazione, fratture o interventi recenti, ferite, terapie oncologiche, o un dolore forte e improvviso. Questi sono massaggi per il benessere: non sostituiscono visite, cure o fisioterapia.</p></details></section>
 <section class="sec"><h2>Seguimi e scrivimi</h2><div class="soc"><a class="btn wa" target="_blank" rel="noopener" href="<?= h($msg) ?>"><?= icona('wa') ?>WhatsApp</a><?php foreach (['instagram' => 'ig', 'facebook' => 'fb'] as $k => $ic) if ($i[$k] || $i['esempio']) echo '<a class="btn" target="_blank" rel="noopener" href="' . h($i[$k] ?: "https://www.$k.com/") . '">' . icona($ic) . ucfirst($k) . '</a>' ?></div></section></main>
