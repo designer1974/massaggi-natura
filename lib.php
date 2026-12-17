@@ -44,7 +44,7 @@ function adesso(): string { return date('Y-m-d H:i'); }
 function predefinite(): array {
     $g = [['09:00', '13:00'], ['15:00', '19:00']];
     return [
-        'nome' => 'Massaggi a Ravenna', 'telefono' => '', 'instagram' => '', 'facebook' => '', 'google' => '', 'esempio' => true,
+        'nome' => 'Massaggi a Ravenna', 'telefono' => '393713185979', 'instagram' => '', 'facebook' => '', 'google' => '', 'esempio' => true,
         'orari' => [[], $g, $g, $g, $g, $g, [['09:00', '13:00']]], 'chiuso' => ['2026-12-25', '2026-12-26', '2027-01-01', '2027-01-06'],
         'insegna' => 'auto', 'pausa' => 30, 'giorni' => 30, 'premio' => 'un massaggio da 30 minuti in omaggio',
         'servizi' => [
@@ -60,7 +60,7 @@ function predefinite(): array {
 }
 function imp(): array {
     static $i = null;
-    if ($i === null) { $v = q("SELECT v FROM imp WHERE k='sito'")->fetchColumn(); $i = array_merge(predefinite(), $v ? json_decode($v, true) : []); }
+    if ($i === null) { $v = q("SELECT v FROM imp WHERE k='sito'")->fetchColumn(); $i = array_merge(predefinite(), $v ? json_decode($v, true) : []); if (!$i['telefono']) $i['telefono'] = predefinite()['telefono']; }
     return $i;
 }
 function scriviImp(string $k, string $v): void { q('INSERT INTO imp(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v', [$k, $v]); }
