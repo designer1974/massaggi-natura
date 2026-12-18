@@ -115,8 +115,8 @@ function telefono(string $t): ?string {
 function wa(string $tel, string $testo): string { return 'https://wa.me/' . preg_replace('/\D/', '', $tel) . '?text=' . rawurlencode($testo); }
 function base(): string {
     $host = $_SERVER['HTTP_HOST'] ?? 'm.devoo.it';
-    if (!preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/', $host)) return 'https://m.devoo.it';
-    return 'http://' . $host;
+    if (preg_match('/^(localhost|127\.0\.0\.1)(:\d+)?$/', $host)) return 'http://' . $host;
+    return preg_match('/(^|\.)massaggiravenna\.it$/i', $host) ? 'https://massaggiravenna.it' : 'https://m.devoo.it';
 }
 function pagina(): string { return base() . '/c.php'; }
 // Accesso delle clienti: nel database restano solo le impronte di password e cookie.

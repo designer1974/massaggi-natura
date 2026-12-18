@@ -1,4 +1,0 @@
-User-agent: *
-Disallow: /api.php
-
-Sitemap: https://m.devoo.it/sitemap.xml
