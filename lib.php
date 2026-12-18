@@ -175,6 +175,17 @@ function sessione(): void {
     $d = cartella() . '/sessioni'; if (!is_dir($d)) mkdir($d, 0700); session_save_path($d); ini_set('session.gc_maxlifetime', '28800');
     session_start();
 }
+// Settimana da lunedì a domenica, per la tabella degli orari.
+function settimana(): array {
+    $o = imp()['orari']; $n = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica']; $out = [];
+    foreach ([1, 2, 3, 4, 5, 6, 0] as $k => $d) $out[] = [$n[$k], $o[$d] ? implode(' e ', array_map(fn($f) => "$f[0] – $f[1]", $o[$d])) : 'Chiuso', $d === (int)date('w')];
+    return $out;
+}
+// Chiusure dei prossimi 60 giorni che cadono in un giorno di apertura.
+function chiusure(): array {
+    $o = date('Y-m-d'); $f = date('Y-m-d', strtotime('+60 day')); $or = imp()['orari'];
+    return array_map(fn($g) => date('j', strtotime($g)) . ' ' . MESI[(int)date('n', strtotime($g))], array_values(array_filter(imp()['chiuso'], fn($g) => $g >= $o && $g <= $f && !empty($or[(int)date('w', strtotime($g))]))));
+}
 function slugify(string $s): string { return trim(preg_replace('/[^a-z0-9]+/', '-', strtolower(strtr($s, ['’' => '-', 'à' => 'a', 'è' => 'e', 'é' => 'e', 'ì' => 'i', 'ò' => 'o', 'ù' => 'u', 'À' => 'a', 'È' => 'e']))), '-'); }
 function slugComune(string $c): string { return 'massaggi-' . slugify($c); }
 function slugServizio(array $s): string { return 'massaggio-' . $s['id']; }

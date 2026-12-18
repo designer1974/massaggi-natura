@@ -69,10 +69,16 @@ document.addEventListener('click',e=>{if(!e.target.closest('.cerca'))sg.hidden=t
 $$('dialog').forEach(d=>{d.onclose=()=>document.documentElement.style.overflow='';d.onclick=e=>{if(e.target===d||e.target.closest('[data-chiudi]'))d.close()}});
 
 /* ── Insegna, video, installazione ── */
-const ping=async()=>{if(document.hidden)return;try{const r=await api('ping',{scheda}),i=$('#insegna');i.className='insegna '+(r.aperto?'aperto':'chiuso');i.querySelector('.neon').textContent=r.aperto?'APERTO':'CHIUSO';i.querySelector('.ore-luce').textContent=r.oggi;i.querySelector('small').textContent=r.testo}catch{}};
+const ping=async()=>{if(document.hidden)return;try{const r=await api('ping',{scheda}),i=$('#insegna');i.className='insegna '+(r.aperto?'aperto':'chiuso');i.querySelector('.neon').textContent=r.aperto?'APERTO':'CHIUSO';i.querySelector('.ore-luce').textContent=r.oggi;i.querySelector('small').textContent=r.testo;const st=$('#stato'),t=r.testo.charAt(0).toLowerCase()+r.testo.slice(1);st.className='stato '+(r.aperto?'aperto':'chiuso');st.querySelector('b').textContent=r.aperto?'Aperta':'Chiusa';st.querySelector('span').textContent=t;st.setAttribute('aria-label',`${r.aperto?'Aperta':'Chiusa'}, ${t}. Vai agli orari`)}catch{}};
 const bv=$('#bv'),pb=$('#pausa');bv.muted=true;const stato=()=>{pb.setAttribute('aria-label',bv.paused?'Avvia il video':'Ferma il video');pb.querySelector('use').setAttribute('href','assets/icone.svg#'+(bv.paused?'pla':'pau'))};
 bv.onplay=bv.onpause=stato;pb.onclick=()=>bv.paused?bv.play().catch(()=>{}):bv.pause();if(matchMedia('(prefers-reduced-motion:reduce)').matches){bv.autoplay=false;bv.pause()}else bv.play().catch(()=>{});stato();
-let ev;if(matchMedia('(display-mode:standalone)').matches||navigator.standalone)$('#inst').hidden=true;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});addEventListener('appinstalled',()=>$('#inst').hidden=true);$('#inst').onclick=()=>{if(ev){ev.prompt();ev=null}else $('#dinst').showModal()};
+let ev=null;const ip=$('#ipop'),sola=matchMedia('(display-mode:standalone)').matches||navigator.standalone,K='app-no';
+const mem2={get(){try{return+localStorage.getItem(K)||0}catch{return 0}},set(){try{localStorage.setItem(K,Date.now())}catch{}}};
+const installa=async()=>{ip.hidden=true;if(ev){ev.prompt();const r=await ev.userChoice.catch(()=>({}));ev=null;if(r.outcome!=='accepted')mem2.set()}else{mem2.set();$('#dinst').showModal()}};
+const proponi=()=>{if(sola||Date.now()-mem2.get()<14*864e5)return;const ck=$('#cookie');if(dlg.open||(ck&&!ck.hidden))return setTimeout(proponi,4000);ip.hidden=false};
+if(sola){$('#inst').hidden=true;$('#inst2').hidden=true}else setTimeout(proponi,6000);
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});addEventListener('appinstalled',()=>{ip.hidden=true;$('#inst').hidden=true});
+$('#ip-si').onclick=installa;$('#ip-no').onclick=()=>{ip.hidden=true;mem2.set()};$('#inst').onclick=installa;$('#inst2').onclick=e=>{e.preventDefault();installa()};
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
 aggiorna();new ResizeObserver(linee).observe($('#mos'));document.fonts?.ready.then(linee);ping();setInterval(ping,45000);document.addEventListener('visibilitychange',ping);
 {const u=new URLSearchParams(location.search),c=u.get('comune');if(c&&[...$('#f-c').options].some(o=>o.value===c))$('#f-c').value=c;if(location.hash==='#prenota'){const m=u.get('massaggio');apri(T.some(t=>t.id===m)?m:undefined)}}
