@@ -1,20 +1,20 @@
 Options -Indexes
 <IfModule mod_rewrite.c>
 RewriteEngine On
-RewriteRule (^|/)(dati|\.git)(/|$) - [F,L]
-RewriteRule ^(lib\.php|luoghi\.php|README\.md|LEGGIMI\.txt|\.gitignore|test/.*)$ - [F,L]
-RewriteRule ^admin/?$ admin.php [L]
-RewriteRule ^sitemap\.xml$ mappa.php [L]
-RewriteRule ^robots\.txt$ mappa.php?robots=1 [L]
+RewriteCond %{HTTP_HOST} ^(www\.)?m\.devoo\.it$ [NC]
+RewriteRule ^ https://massaggiravenna.it%{REQUEST_URI} [R=301,L]
 RewriteCond %{HTTP_HOST} ^www\.massaggiravenna\.it$ [NC]
 RewriteRule ^ https://massaggiravenna.it%{REQUEST_URI} [R=301,L]
 RewriteCond %{HTTP_HOST} ^massaggiravenna\.it$ [NC]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^ https://massaggiravenna.it%{REQUEST_URI} [R=301,L]
+RewriteRule (^|/)(dati|\.git)(/|$) - [F,L]
+RewriteRule ^(lib\.php|luoghi\.php|README\.md|LEGGIMI\.txt|\.gitignore|test/.*)$ - [F,L]
+RewriteRule ^admin/?$ admin.php [L]
+RewriteRule ^sitemap\.xml$ mappa.php [L]
+RewriteRule ^robots\.txt$ mappa.php?robots=1 [L]
 RewriteRule ^(massaggi|massaggio)-([a-z0-9-]+)$ pagina.php?p=$1-$2 [L]
-RewriteCond %{HTTP_HOST} ^(www\.)?m\.devoo\.it$ [NC]
-RewriteRule ^ https://massaggiravenna.it%{REQUEST_URI} [R=301,L]
 </IfModule>
 <FilesMatch "\.(sqlite|sqlite-wal|sqlite-shm|md)$">
 Require all denied
