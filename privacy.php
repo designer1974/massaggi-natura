@@ -4,6 +4,6 @@
 <h2>Quali dati</h2><p>Nome, numero di telefono, comune, appuntamenti, messaggio facoltativo e massaggi fatti. Non scrivere dati sulla salute nel messaggio: se servono, ne parliamo a voce.</p>
 <h2>Perché</h2><p>Per gestire la prenotazione, confermarla su WhatsApp, darti accesso alla tua pagina e tenere la tessera fedeltà.</p>
 <h2>Visite al sito</h2><p>Contiamo le visite con un codice anonimo che cambia ogni giorno. Non usiamo cookie pubblicitari e non conserviamo l’indirizzo internet.</p>
-<h2>Cookie</h2><p>Solo uno, tecnico: ti tiene collegata alla tua pagina dopo l’accesso, per 60 giorni.</p>
+<h2 id="cookie">Cookie</h2><p>Un cookie tecnico ti tiene collegata alla tua pagina dopo l’accesso, per 60 giorni.<?php if ($i['ga4']): ?> Solo se accetti, usiamo anche Google Analytics di Google Ireland Ltd: misura le pagine viste e se la prenotazione è stata inviata, senza nome né numero. Puoi cambiare scelta dal link “Cookie” in fondo alle pagine.<?php endif ?></p>
 <h2>Dove e per quanto</h2><p>I dati stanno sul server del sito, presso Hostinger. Restano finché sei cliente o finché chiedi di cancellarli. I messaggi passano da WhatsApp, con le sue regole.</p>
 <h2>I tuoi diritti</h2><p>Puoi chiedere di vedere, correggere o cancellare i tuoi dati<?= $i['telefono'] ? ' scrivendo su WhatsApp al +' . h($i['telefono']) : ' scrivendo su WhatsApp' ?>. Puoi anche rivolgerti al Garante per la protezione dei dati personali.</p></main></body></html>

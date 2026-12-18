@@ -142,7 +142,7 @@ function tutto(): array {
     $cl = q("SELECT c.*, (SELECT COUNT(*) FROM app WHERE cliente=c.id AND stato='fatto') fatti, (SELECT MAX(inizio) FROM app WHERE cliente=c.id AND stato='fatto') ultimo, (SELECT COALESCE(SUM(prezzo),0) FROM app WHERE cliente=c.id AND stato='fatto') speso FROM clienti c ORDER BY c.nome COLLATE NOCASE")->fetchAll();
     $av = []; foreach (q('SELECT v.id, v.numero, c.nome, c.tel FROM avvisi v JOIN clienti c ON c.id=v.cliente WHERE v.inviato=0 ORDER BY v.id') as $v) $av[] = ['id' => $v['id'], 'nome' => $v['nome'], 'bollini' => bollini((int)$v['numero']), 'wa' => wa($v['tel'], testoFedelta($v, (int)$v['numero']))];
     foreach ($cl as &$c) { $c['bollini'] = bollini((int)$c['fatti']); $c['premi'] = intdiv((int)$c['fatti'], 10) - (int)$c['premi_usati']; $c['accesso'] = !$c['pw'] ? 'mai' : ($c['pw_scade'] ? 'temporanea' : 'attivo'); $c['wa'] = wa($c['tel'], "Ciao {$c['nome']}, "); unset($c['pw'], $c['pw_scade']); }
-    return ['adesso' => adesso(), 'app' => $app, 'clienti' => $cl, 'avvisi' => $av, 'stat' => statistiche(), 'imp' => imp(), 'insegna' => insegna(), 'comuni' => COMUNI, 'demo' => (bool)q('SELECT COUNT(*) FROM clienti WHERE demo=1')->fetchColumn()];
+    return ['adesso' => adesso(), 'app' => $app, 'clienti' => $cl, 'avvisi' => $av, 'stat' => statistiche(), 'imp' => imp(), 'insegna' => insegna(), 'dominio' => preg_replace('~^https?://~', '', base()), 'seo' => ['titolo' => TITOLO, 'descrizione' => DESCRIZIONE, 'pagine' => 3 + count(COMUNI) + count(imp()['servizi'])], 'comuni' => COMUNI, 'demo' => (bool)q('SELECT COUNT(*) FROM clienti WHERE demo=1')->fetchColumn()];
 }
 if ($a === 'tutto') esci(tutto());
 if ($a === 'orari') { $g = (string)($_GET['g'] ?? ''); if (!$data($g)) errore('Data non valida.'); esci(['ore' => liberi($g, max(15, (int)($_GET['min'] ?? 60)), occupati($g, $g, (int)($_GET['id'] ?? 0)))]); }
@@ -187,6 +187,8 @@ switch ($a) {
         if (isset($n['telefono'])) { $t = trim((string)$n['telefono']); $v['telefono'] = $t === '' ? '' : (telefono($t) ?? errore('Controlla il numero WhatsApp.')); }
         foreach (['instagram' => 'instagram.com', 'facebook' => 'facebook.com'] as $k => $d) if (isset($n[$k])) { $t = trim((string)$n[$k]); if ($t !== '' && !preg_match('~^https://([a-z]+\.)?' . preg_quote($d) . '/\S+$~i', $t)) errore("Il link deve iniziare con https://www.$d/"); $v[$k] = $t; }
         if (isset($n['google'])) { $t = trim((string)$n['google']); if (preg_match('/content=["\']([^"\']+)/', $t, $m)) $t = $m[1]; if ($t !== '' && !preg_match('/^[\w-]{20,100}$/', $t)) errore('Il codice Google non sembra giusto. Copia tutto il tag.'); $v['google'] = $t; }
+        if (isset($n['ga4'])) { $t = strtoupper(trim((string)$n['ga4'])); if ($t !== '' && !preg_match('/^G-[A-Z0-9]{4,15}$/', $t)) errore('L’ID di Analytics inizia con G-, per esempio G-AB12CD34EF.'); $v['ga4'] = $t; }
+        foreach (['titolo' => 70, 'descrizione' => 170] as $k => $m) if (isset($n[$k])) $v[$k] = mb_substr(trim((string)$n[$k]), 0, $m);
         if (isset($n['insegna']) && in_array($n['insegna'], ['auto', 'aperto', 'chiuso'], true)) $v['insegna'] = $n['insegna'];
         if (isset($n['esempio'])) $v['esempio'] = (bool)$n['esempio'];
         if (isset($n['pausa'])) $v['pausa'] = max(0, min(180, (int)$n['pausa']));

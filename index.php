@@ -8,12 +8,12 @@ $j = fn($x) => json_encode($x, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_
 $msg = wa($i['telefono'], 'Buongiorno, vorrei informazioni sui massaggi a domicilio.');
 ?><!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
-<title>Massaggi a domicilio a Ravenna e provincia, solo per donne</title>
-<meta name="description" content="Massaggio rilassante, schiena, collo, gambe e piedi a casa tua, a Ravenna, Faenza, Lugo, Cervia e in tutta la provincia. Solo per donne. Prenota online.">
+<title><?= h($i['titolo'] ?: TITOLO) ?></title>
+<meta name="description" content="<?= h($i['descrizione'] ?: DESCRIZIONE) ?>">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123524">
 <?php if ($i['google']): ?><meta name="google-site-verification" content="<?= h($i['google']) ?>"><?php endif ?>
 <?php if ($i['esempio']): ?><meta name="robots" content="noindex">
-<?php endif ?><meta property="og:title" content="<?= h($i['nome']) ?>"><meta property="og:description" content="Massaggi a domicilio solo per donne, a Ravenna e provincia."><meta property="og:image" content="<?= base() ?>/img/banner.jpg">
+<?php endif ?><meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="<?= h($i['nome']) ?>"><meta property="og:url" content="<?= base() ?>/"><meta property="og:title" content="<?= h($i['titolo'] ?: TITOLO) ?>"><meta property="og:description" content="<?= h($i['descrizione'] ?: DESCRIZIONE) ?>"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="<?= base() ?>/img/banner.jpg">
 <link rel="canonical" href="<?= base() ?>/"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-title" content="Massaggi">
 <link rel="stylesheet" href="<?= ver('assets/site.css') ?>">
 <script type="application/ld+json"><?= $j($ld) ?></script></head><body>
@@ -47,7 +47,7 @@ $msg = wa($i['telefono'], 'Buongiorno, vorrei informazioni sui massaggi a domici
 <details><summary>Cosa devo preparare a casa?</summary><p>Una stanza calda, un asciugamano grande e un po’ di spazio libero. Al resto ci accordiamo su WhatsApp.</p></details>
 <details><summary>Quando è meglio sentire prima il medico?</summary><p>Con febbre, gravidanza, trombosi o problemi di circolazione, fratture o interventi recenti, ferite, terapie oncologiche, o un dolore forte e improvviso. Questi sono massaggi per il benessere: non sostituiscono visite, cure o fisioterapia.</p></details></section>
 <section class="sec"><h2>Seguimi e scrivimi</h2><div class="soc"><a class="btn wa" target="_blank" rel="noopener" href="<?= h($msg) ?>"><?= icona('wa') ?>WhatsApp</a><?php foreach (['instagram' => 'ig', 'facebook' => 'fb'] as $k => $ic) if ($i[$k] || $i['esempio']) echo '<a class="btn" target="_blank" rel="noopener" href="' . h($i[$k] ?: "https://www.$k.com/") . '">' . icona($ic) . ucfirst($k) . '</a>' ?></div></section></main>
-<footer><p><?= h($i['nome']) ?>. Massaggi per il benessere, a domicilio e solo per donne.</p><a href="privacy.php">Privacy</a><a href="c.php">La mia pagina</a></footer>
+<footer><p><?= h($i['nome']) ?>. Massaggi per il benessere, a domicilio e solo per donne.</p><a href="privacy.php">Privacy</a><?php if ($i['ga4']): ?><a href="#" data-ck="apri">Cookie</a><?php endif ?><a href="c.php">La mia pagina</a></footer>
 <a class="wafab" target="_blank" rel="noopener" href="<?= h($msg) ?>" aria-label="Scrivi su WhatsApp"><?= icona('wa') ?></a>
 <nav class="tab" aria-label="Menu"><a href="#cercasez"><?= icona('cerca') ?>Cerca</a><a href="#massaggi"><?= icona('lista') ?>Massaggi</a><button class="lucido" data-apri><?= icona('cal') ?>Prenota</button><a href="c.php"><?= icona('foglia') ?>Tessera</a></nav>
 
@@ -63,4 +63,4 @@ $msg = wa($i['telefono'], 'Buongiorno, vorrei informazioni sui massaggi a domici
 <p class="er" id="e3" hidden></p><div class="pie"><button type="button" class="btn vuoto" data-passo="2">Indietro</button><button class="btn lucido" id="manda">Invia la richiesta</button></div></form>
 <div class="corpo" id="p4" hidden><p class="riep" id="r4"></p><p>La richiesta è arrivata e l’orario è bloccato per te. Ricevi la conferma su WhatsApp<?= $io ? '' : ', insieme alla password per la tua pagina' ?>.</p><p style="margin-top:16px"><a class="btn wa" style="width:100%" id="scrivi" target="_blank" rel="noopener"><?= icona('wa') ?>Avvisa anche su WhatsApp</a></p><?php if ($io): ?><p style="margin-top:10px"><a class="btn vuoto" style="width:100%" href="c.php">Vedi i miei appuntamenti</a></p><?php endif ?></div></dialog>
 <dialog id="dinst" aria-labelledby="it"><div class="dh"><h2 id="it">Installa l’app</h2><button data-chiudi aria-label="Chiudi"><?= icona('x') ?></button></div><div class="corpo"><h3>iPhone</h3><ol><li>Apri questa pagina in Safari.</li><li>Tocca Condividi.</li><li>Scegli “Aggiungi alla schermata Home”.</li></ol><h3>Android</h3><ol><li>Apri questa pagina in Chrome.</li><li>Tocca il menu con i tre puntini.</li><li>Scegli “Installa app”.</li></ol></div></dialog>
-<script type="application/json" id="dati"><?= $j($dati) ?></script><script src="<?= ver('assets/site.js') ?>" defer></script></body></html>
+<script type="application/json" id="dati"><?= $j($dati) ?></script><script src="<?= ver('assets/site.js') ?>" defer></script><?= analytics() ?></body></html>

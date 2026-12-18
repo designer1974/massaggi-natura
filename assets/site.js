@@ -63,7 +63,7 @@ const ferma=(id,m)=>{$('#e3').textContent=m;$('#e3').hidden=false;$(id)?.focus()
 $('#p3').onsubmit=async e=>{e.preventDefault();const n=$('#f-n'),t=$('#f-t');$('#e3').hidden=true;
  if(n&&n.value.trim().length<2)return ferma('#f-n','Scrivi il tuo nome.');if(t&&t.value.replace(/\D/g,'').length<9)return ferma('#f-t','Controlla il numero WhatsApp.');if(!$('#f-p').checked)return ferma('#f-p','Serve il consenso per inviare la richiesta.');
  const b=$('#manda');b.disabled=true;b.textContent='Invio…';
- try{const r=await api('prenota',{servizio:S.id,minuti:S.min,giorno:S.g,ora:S.o,nome:n?.value,tel:t?.value,comune:$('#f-c').value,nota:$('#f-m').value,privacy:true,sito:$('#f-s').value});$('#r4').textContent=`${r.servizio}, ${r.quando}`;$('#scrivi').href=r.wa;passo(4)}
+ try{const r=await api('prenota',{servizio:S.id,minuti:S.min,giorno:S.g,ora:S.o,nome:n?.value,tel:t?.value,comune:$('#f-c').value,nota:$('#f-m').value,privacy:true,sito:$('#f-s').value});$('#r4').textContent=`${r.servizio}, ${r.quando}`;$('#scrivi').href=r.wa;window.traccia?.('generate_lead',{servizio:S.id,minuti:S.min});passo(4)}
  catch(x){if(x.cod===409){passo(2);await calendario();$('#e2').textContent=x.message;$('#e2').hidden=false}else ferma('',x.message)}b.disabled=false;b.textContent='Invia la richiesta'};
 document.addEventListener('click',e=>{if(!e.target.closest('.cerca'))sg.hidden=true;const b=e.target.closest('[data-p]');if(b){sg.hidden=true;apri(b.dataset.p)}else if(e.target.closest('[data-apri]'))apri()});
 $$('dialog').forEach(d=>{d.onclose=()=>document.documentElement.style.overflow='';d.onclick=e=>{if(e.target===d||e.target.closest('[data-chiudi]'))d.close()}});

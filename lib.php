@@ -7,6 +7,8 @@ ini_set('display_errors', '0');
 
 // Impronta della chiave monouso per creare la prima password dell'admin (la chiave non è nel codice).
 const CHIAVE_PRIMO_ACCESSO = '649ee4e43df187efceeccdb98e4ea463725cf09f4e4aec7fd985f539d4cf834d';
+const TITOLO = 'Massaggi a domicilio a Ravenna e provincia, solo per donne';
+const DESCRIZIONE = 'Massaggio rilassante, schiena, collo, gambe e piedi a casa tua, a Ravenna, Faenza, Lugo, Cervia e in tutta la provincia. Solo per donne. Prenota online.';
 const GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
 const MESI = ['', 'gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 const COMUNI = ['Ravenna', 'Alfonsine', 'Bagnacavallo', 'Bagnara di Romagna', 'Brisighella', 'Casola Valsenio', 'Castel Bolognese', 'Cervia', 'Conselice', 'Cotignola', 'Faenza', 'Fusignano', 'Lugo', 'Massa Lombarda', 'Riolo Terme', 'Russi', 'Sant’Agata sul Santerno', 'Solarolo'];
@@ -44,7 +46,7 @@ function adesso(): string { return date('Y-m-d H:i'); }
 function predefinite(): array {
     $g = [['09:00', '13:00'], ['15:00', '19:00']];
     return [
-        'nome' => 'Massaggi a Ravenna', 'telefono' => '393713185979', 'instagram' => '', 'facebook' => '', 'google' => '', 'esempio' => true,
+        'nome' => 'Massaggi a Ravenna', 'telefono' => '393713185979', 'instagram' => '', 'facebook' => '', 'google' => '', 'ga4' => '', 'titolo' => '', 'descrizione' => '', 'esempio' => true,
         'orari' => [[], $g, $g, $g, $g, $g, [['09:00', '13:00']]], 'chiuso' => ['2026-12-25', '2026-12-26', '2027-01-01', '2027-01-06'],
         'insegna' => 'auto', 'pausa' => 30, 'giorni' => 30, 'premio' => 'un massaggio da 30 minuti in omaggio',
         'servizi' => [
@@ -150,7 +152,7 @@ function aggiornaAvvisi(int $c): void {
 
 // ── Sicurezza ──
 function intestazioni(bool $privata = false): void {
-    header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'");
+    header("Content-Security-Policy: default-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-ancestors 'self'; base-uri 'none'; form-action 'self'");
     header('X-Content-Type-Options: nosniff'); header('Referrer-Policy: no-referrer'); header('X-Frame-Options: SAMEORIGIN');
     if ($privata) { header('Cache-Control: no-store, private'); header('X-Robots-Tag: noindex, nofollow'); } else header('Cache-Control: no-cache');
 }
@@ -176,5 +178,10 @@ function sessione(): void {
 function slugify(string $s): string { return trim(preg_replace('/[^a-z0-9]+/', '-', strtolower(strtr($s, ['’' => '-', 'à' => 'a', 'è' => 'e', 'é' => 'e', 'ì' => 'i', 'ò' => 'o', 'ù' => 'u', 'À' => 'a', 'È' => 'e']))), '-'); }
 function slugComune(string $c): string { return 'massaggi-' . slugify($c); }
 function slugServizio(array $s): string { return 'massaggio-' . $s['id']; }
+// Banner cookie e Google Analytics: il codice parte solo dopo il consenso.
+function analytics(): string {
+    $g = imp()['ga4']; if (!$g) return '';
+    return '<div class="cookie" id="cookie" hidden role="dialog" aria-labelledby="ck-t"><p id="ck-t"><b>Cookie</b> Usiamo Google Analytics per capire come viene usato il sito, solo se accetti. <a href="privacy.php#cookie">Dettagli</a></p><div><button class="btn vuoto" data-ck="no">Rifiuta</button><button class="btn" data-ck="si">Accetta</button></div></div><script src="' . ver('assets/consenso.js') . '" data-ga="' . h($g) . '" defer></script>';
+}
 function icona(string $n): string { return '<svg class="i' . (in_array($n, ['wa', 'ig', 'fb']) ? ' pieno' : '') . '" aria-hidden="true"><use href="assets/icone.svg#' . $n . '"/></svg>'; }
 function ver(string $f): string { return $f . '?v=' . substr(md5_file(__DIR__ . '/' . $f), 0, 8); }

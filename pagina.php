@@ -37,7 +37,7 @@ if ($faq) $ld[] = ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@
 ?><!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title><?= h($tit) ?></title><?php if ($desc): ?><meta name="description" content="<?= h($desc) ?>"><?php endif ?>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123524">
-<?php if ($i['esempio'] || !$tipo): ?><meta name="robots" content="noindex"><?php endif ?>
+<?php if ($i['google']): ?><meta name="google-site-verification" content="<?= h($i['google']) ?>"><?php endif ?><?php if ($i['esempio'] || !$tipo): ?><meta name="robots" content="noindex"><?php endif ?>
 <?php if ($tipo): ?><link rel="canonical" href="<?= h($url) ?>"><meta property="og:title" content="<?= h($tit) ?>"><meta property="og:description" content="<?= h($desc) ?>"><meta property="og:url" content="<?= h($url) ?>"><meta property="og:image" content="<?= base() ?>/img/banner.jpg"><meta property="og:locale" content="it_IT"><script type="application/ld+json"><?= $j(['@context' => 'https://schema.org', '@graph' => $ld]) ?></script><?php endif ?>
 <link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="<?= ver('assets/site.css') ?>"></head><body class="guida-p">
 <header class="capo"><div class="top"><a href="./"><b><?= h($i['nome']) ?></b></a><a href="c.php"><?= icona('io') ?>Entra</a></div>
@@ -60,6 +60,6 @@ if ($faq) $ld[] = ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@
 <section class="sec"><h2 style="margin-bottom:12px">Domande</h2><?php foreach ($faq as $f): ?><details open><summary><?= h($f[0]) ?></summary><p><?= h($f[1]) ?></p></details><?php endforeach ?></section>
 <section class="sec"><h2><?= $com ? 'Vengo anche qui vicino' : 'Dove vengo' ?></h2><p class="luoghi"><?php foreach ($com ? $vic : COMUNI as $c) echo '<a href="' . slugComune($c) . '">' . h($c) . '</a>' ?><a href="massaggi-provincia-di-ravenna">Tutta la provincia</a></p></section>
 <?php endif ?></main>
-<footer><p><?= h($i['nome']) ?>. Massaggi per il benessere, a domicilio e solo per donne.</p><a href="./">Pagina iniziale</a><a href="massaggio-terapeutico-ravenna">Terapeutico o benessere?</a><a href="privacy.php">Privacy</a></footer>
+<footer><p><?= h($i['nome']) ?>. Massaggi per il benessere, a domicilio e solo per donne.</p><a href="./">Pagina iniziale</a><a href="massaggio-terapeutico-ravenna">Terapeutico o benessere?</a><a href="privacy.php">Privacy</a><?php if ($i['ga4']): ?><a href="#" data-ck="apri">Cookie</a><?php endif ?></footer>
 <a class="wafab" style="bottom:22px" target="_blank" rel="noopener" href="<?= h(wa($i['telefono'], 'Buongiorno, vorrei informazioni sui massaggi a domicilio' . ($com ? " $a $com" : '') . '.')) ?>" aria-label="Scrivi su WhatsApp"><?= icona('wa') ?></a>
-<script src="<?= ver('assets/conta.js') ?>" defer></script></body></html>
+<script src="<?= ver('assets/conta.js') ?>" defer></script><?= analytics() ?></body></html>
