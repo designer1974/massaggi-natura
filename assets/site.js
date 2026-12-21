@@ -35,7 +35,7 @@ const aggiorna=()=>{const v=q.value.trim();let r=v?trova(v):T.filter(t=>!zona||t
  $('#conta').textContent=v?`${num(tot)} per “${v}”`:z?`${num(tot)} per ${z[4]}`:'Tocca una zona del corpo';$('#titm').textContent=v?`Risultati per “${v}”`:z?`Massaggi per ${z[4]}`:'Tutti i massaggi';
  $$('.z').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===zona));
  $('#durate').innerHTML=[0,30,45,60,90].map(d=>`<button class="f" data-d="${d}" aria-pressed="${d===durata}">${d?d+' min':'Tutti'}</button>`).join('');
- $('#lista-m').innerHTML=r.map(t=>`<li><h3>${esc(t.nome)}</h3><p>${esc(t.testo)}</p><div class="giu"><div class="pr">${Object.entries(t.prezzi).map(([m,e])=>`<span>${m} min <b>${e} €</b></span>`).join('')}</div><button class="btn" data-p="${esc(t.id)}">Prenota</button></div><a class="altro" href="massaggio-${esc(t.id)}">Scopri di più</a></li>`).join('')||'<li><p>Nessun massaggio con questa scelta.</p><div class="giu"><button class="btn vuoto" id="tutti">Mostra tutti</button></div></li>'};
+ $('#lista-m').innerHTML=r.map(t=>`<li><h3>${esc(t.nome)}</h3><p>${esc(t.testo)}</p><div class="giu"><div class="pr">${Object.entries(t.prezzi).map(([m,e])=>`<span>${m} min <b>${e} €</b></span>`).join('')}</div><button class="btn" data-p="${esc(t.id)}">Prenota</button></div><a class="altro" href="${esc(t.url||'massaggio-'+t.id)}">Scopri di più</a></li>`).join('')||'<li><p>Nessun massaggio con questa scelta.</p><div class="giu"><button class="btn vuoto" id="tutti">Mostra tutti</button></div></li>'};
 $('#durate').onclick=e=>{const b=e.target.closest('[data-d]');if(b){durata=+b.dataset.d;aggiorna();$(`[data-d="${durata}"]`).focus()}};
 $('#lista-m').addEventListener('click',e=>{if(e.target.id==='tutti'){zona='';durata=0;pulisci();aggiorna();disegna()}});
 

@@ -190,6 +190,7 @@ switch ($a) {
         if (isset($n['ga4'])) { $t = strtoupper(trim((string)$n['ga4'])); if ($t !== '' && !preg_match('/^G-[A-Z0-9]{4,15}$/', $t)) errore('L’ID di Analytics inizia con G-, per esempio G-AB12CD34EF.'); $v['ga4'] = $t; }
         foreach (['titolo' => 70, 'descrizione' => 170] as $k => $m) if (isset($n[$k])) $v[$k] = mb_substr(trim((string)$n[$k]), 0, $m);
         if (isset($n['insegna']) && in_array($n['insegna'], ['auto', 'aperto', 'chiuso'], true)) $v['insegna'] = $n['insegna'];
+        if (isset($n['nascosto'])) $v['nascosto'] = (bool)$n['nascosto'];
         if (isset($n['esempio'])) $v['esempio'] = (bool)$n['esempio'];
         if (isset($n['pausa'])) $v['pausa'] = max(0, min(180, (int)$n['pausa']));
         if (isset($n['giorni'])) $v['giorni'] = max(7, min(90, (int)$n['giorni']));
@@ -200,7 +201,8 @@ switch ($a) {
             foreach (array_slice((array)($x['prezzi'] ?? []), 0, 5) as $p) { $m = (int)($p[0] ?? 0); $e = (int)($p[1] ?? -1); if ($m < 15 || $m > 240 || $e < 0 || $e > 999) errore("Controlla minuti e prezzo di “{$nm}”."); $pr[] = [$m, $e]; }
             if ($nm === '' || !$pr) errore('Ogni massaggio ha bisogno di un nome e di almeno un prezzo.');
             $id = preg_replace('/[^a-z0-9-]/', '', (string)($x['id'] ?? '')) ?: 's' . bin2hex(random_bytes(3));
-            $o[] = ['id' => $id, 'nome' => $nm, 'testo' => mb_substr(trim((string)($x['testo'] ?? '')), 0, 200), 'zone' => array_values(array_intersect(['testa', 'collo', 'spalle', 'schiena', 'lombari', 'braccia', 'mani', 'gambe', 'piedi'], (array)($x['zone'] ?? []))), 'prezzi' => $pr, 'parole' => mb_substr((string)($x['parole'] ?? ''), 0, 300)];
+            $u = preg_match('/^massaggio-[a-z0-9-]{3,60}$/', (string)($x['url'] ?? '')) ? $x['url'] : null;
+            $o[] = ['id' => $id] + ($u ? ['url' => $u] : []) + ['nome' => $nm, 'testo' => mb_substr(trim((string)($x['testo'] ?? '')), 0, 200), 'zone' => array_values(array_intersect(['testa', 'collo', 'spalle', 'schiena', 'lombari', 'braccia', 'mani', 'gambe', 'piedi'], (array)($x['zone'] ?? []))), 'prezzi' => $pr, 'parole' => mb_substr((string)($x['parole'] ?? ''), 0, 300)];
         } if (!$o) errore('Serve almeno un massaggio.'); $v['servizi'] = $o; }
         scriviImp('sito', json_encode($v, JSON_UNESCAPED_UNICODE)); esci(['ok' => true]);
     case 'password':

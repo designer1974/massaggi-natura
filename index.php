@@ -12,7 +12,7 @@ $msg = wa($i['telefono'], 'Buongiorno, vorrei informazioni sui massaggi a domici
 <meta name="description" content="<?= h($i['descrizione'] ?: DESCRIZIONE) ?>">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123524">
 <?php if ($i['google']): ?><meta name="google-site-verification" content="<?= h($i['google']) ?>"><?php endif ?>
-<?php if ($i['esempio']): ?><meta name="robots" content="noindex">
+<?php if ($i['nascosto']): ?><meta name="robots" content="noindex">
 <?php endif ?><meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="<?= h($i['nome']) ?>"><meta property="og:url" content="<?= base() ?>/"><meta property="og:title" content="<?= h($i['titolo'] ?: TITOLO) ?>"><meta property="og:description" content="<?= h($i['descrizione'] ?: DESCRIZIONE) ?>"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="<?= base() ?>/img/banner.jpg">
 <link rel="canonical" href="<?= base() ?>/"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-title" content="Massaggi">
 <link rel="stylesheet" href="<?= ver('assets/site.css') ?>">
@@ -21,7 +21,7 @@ $msg = wa($i['telefono'], 'Buongiorno, vorrei informazioni sui massaggi a domici
 <div class="ban"><div class="vid"><video id="bv" src="img/banner.mp4" poster="img/banner.jpg" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video></div>
 <header><a class="stato <?= $in['aperto'] ? 'aperto' : 'chiuso' ?>" id="stato" href="#orari" aria-label="<?= h(($in['aperto'] ? 'Aperta' : 'Chiusa') . ', ' . lcfirst($in['testo']) . '. Vai agli orari') ?>"><i></i><b><?= $in['aperto'] ? 'Aperta' : 'Chiusa' ?></b><span><?= h(lcfirst($in['testo'])) ?></span></a><div class="top"><b><?= h($i['nome']) ?></b><div><button id="inst" aria-label="Installa l’app"><?= icona('giu') ?></button><a href="c.php" aria-label="La mia pagina"><?= icona('io') ?><?= $io ? h(explode(' ', $io['nome'])[0]) : 'Entra' ?></a></div></div>
 </header>
-<div class="ask"><h1>Dove senti tensione?</h1><p class="per">Massaggi a domicilio per donne, a Ravenna e provincia.</p>
+<div class="ask"><p class="grande-t" aria-hidden="true">Dove senti tensione?</p><h1 class="per">Massaggi a domicilio per donne a Ravenna e provincia</h1>
 <div class="cta"><button class="btn lucido" data-apri><?= icona('cal') ?>Prenota ora</button><button id="pausa" aria-label="Ferma il video"><?= icona('pau') ?></button></div>
 <div class="cerca"><form class="box" id="fcerca" role="search"><?= icona('cerca') ?><input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="Cerca un massaggio" placeholder="Cervicale, gambe, relax"><button type="button" id="qx" aria-label="Cancella la ricerca" hidden><?= icona('x') ?></button></form><div id="sugg" hidden></div></div></div></div>
 <div class="prato"></div>
@@ -39,7 +39,7 @@ $msg = wa($i['telefono'], 'Buongiorno, vorrei informazioni sui massaggi a domici
 <ul><li><b>Prima</b>Due parole su come stai e su cosa preferisci evitare.</li><li><b>Durante</b>Scegli tu la pressione. Resti sempre coperta, tranne la zona trattata.</li><li><b>Dopo</b>Qualche minuto di calma prima di rialzarti.</li></ul></section><div class="prato"></div>
 
 <section class="sec" id="orari"><h2>Orari</h2><div class="orari"><table><caption>Orari per gli appuntamenti a domicilio</caption><tbody><?php foreach (settimana() as [$g, $o, $oggi]) echo '<tr' . ($oggi ? ' class="oggi" aria-current="date"' : '') . '><th scope="row">' . $g . ($oggi ? ' <small>oggi</small>' : '') . '</th><td' . ($o === 'Chiuso' ? ' class="no"' : '') . '>' . implode('<br>', array_map(fn($x) => '<span>' . h($x) . '</span>', explode(' e ', $o))) . '</td></tr>' ?></tbody></table><?php if ($ch = chiusure()): ?><p class="nota">Chiuso anche: <?= h(implode(', ', $ch)) ?>.</p><?php endif ?></div></section>
-<section class="sec"><h2>Vengo a casa tua, a Ravenna e in provincia</h2><p class="luoghi"><?php foreach (COMUNI as $c) echo '<a href="' . slugComune($c) . '">' . h($c) . '</a>' ?></p><p style="margin-top:16px"><a href="massaggi-provincia-di-ravenna">Tutte le zone e le frazioni</a></p></section>
+<section class="sec"><h2>Massaggiatrice a domicilio a Ravenna e in provincia</h2><p style="margin-top:12px;max-width:62ch">Vengo a casa tua per un massaggio rilassante, decontratturante, cervicale o drenante: a Ravenna, ai lidi e in tutti i comuni della provincia, da Faenza a Lugo, da Cervia a Brisighella. Un servizio pensato solo per donne, con un’ex infermiera.</p><p class="luoghi"><?php foreach (COMUNI as $c) echo '<a href="' . slugComune($c) . '">' . h($c) . '</a>' ?></p><p style="margin-top:16px"><a href="massaggi-provincia-di-ravenna">Tutte le zone e le frazioni</a></p></section>
 <section class="sec"><h2 style="margin-bottom:12px">Prima di prenotare</h2>
 <details><summary>A chi è riservato il servizio?</summary><p>Solo alle donne, e solo a domicilio.</p></details>
 <details><summary>Come si conferma l’appuntamento?</summary><p>Scegli massaggio, giorno e ora. La richiesta mi arriva subito e l’orario resta bloccato per te. Ti confermo io su WhatsApp.</p></details>

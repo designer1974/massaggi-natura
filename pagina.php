@@ -13,17 +13,17 @@ $prezzi = fn($s) => implode(', ', array_map(fn($x) => "$x[0] min $x[1] €", $s[
 $faq = []; $link = './#prenota';
 if ($com) {
     [$testo, $fraz, $vic] = $L[$com]; $a = preg_match('/^A/', $com) ? 'ad' : 'a'; $link = './?comune=' . rawurlencode($com) . '#prenota';
-    $tit = "Massaggi a domicilio $a $com, solo per donne"; $h1 = "Massaggi a domicilio $a $com";
-    $desc = "Massaggio rilassante, schiena, collo e gambe a casa tua $a $com. Solo per donne, con un’ex infermiera. Guarda gli orari liberi e prenota online.";
+    $tit = mb_strlen($com) > 10 ? "Massaggi a domicilio $a $com per donne" : "Massaggiatrice a domicilio $a $com | Massaggi per donne"; $h1 = "Massaggi a domicilio $a $com";
+    $desc = taglia("Massaggiatrice a domicilio $a $com, solo per donne: massaggio rilassante, decontratturante, cervicale e drenante. Prenota online.");
     $faq = [["Vieni anche nelle frazioni di $com?", $fraz ? "Sì. Tra le altre: $fraz." : 'Sì, vengo in tutto il territorio del comune.'], ["Come prenoto un massaggio $a $com?", 'Scegli il massaggio, poi giorno e ora dal calendario. Ricevi la conferma su WhatsApp.']];
 } elseif ($sv) {
     $link = './?massaggio=' . rawurlencode($sv['id']) . '#prenota'; $n = mb_strtolower(mb_substr($sv['nome'], 0, 1)) . mb_substr($sv['nome'], 1);
-    $tit = 'Massaggio ' . $n . ' a domicilio, Ravenna e provincia'; $h1 = 'Massaggio ' . $n;
-    $desc = rtrim($sv['testo'], '.') . '. A casa tua, a Ravenna e provincia, solo per donne.';
+    $nn = str_starts_with($n, 'massaggio') ? ucfirst($n) : 'Massaggio ' . $n; $tit = mb_strlen($nn) > 38 ? "$nn Ravenna" : "$nn a domicilio Ravenna"; $h1 = str_starts_with($n, 'massaggio') ? ucfirst($n) : 'Massaggio ' . $n;
+    $desc = taglia('A domicilio a Ravenna e provincia, solo per donne. ' . $sv['testo']);
     $min = implode(' o ', array_column($sv['prezzi'], 0));
     $faq = [['Quanto dura?', "$min minuti. Scegli tu la durata quando prenoti."], ['Dove si fa?', 'A casa tua, a Ravenna e in tutti i comuni della provincia.']];
 } elseif ($tipo === 'terapia') {
-    $tit = 'Massaggio terapeutico o benessere? Ravenna e provincia'; $h1 = 'Massaggio terapeutico o massaggio benessere?';
+    $tit = 'Massaggio terapeutico a Ravenna: o benessere a domicilio?'; $h1 = 'Massaggio terapeutico o massaggio benessere?';
     $desc = 'Che differenza c’è tra massaggio terapeutico e massaggio benessere, a chi rivolgersi a Ravenna e quando sentire prima il medico.';
     $faq = [['Fai massaggi terapeutici?', 'No. I miei sono massaggi per il benessere e il rilassamento, a domicilio e solo per donne.'], ['Ho la cervicale: posso prenotare?', 'Se il dolore è forte, nuovo o scende nel braccio, senti prima il medico. Se vuoi solo sciogliere la tensione di una giornata al computer, il massaggio collo e spalle può farti piacere.'], ['Che differenza c’è con la fisioterapia?', 'La fisioterapia fa parte delle cure: parte da una valutazione e segue un percorso. Il massaggio benessere serve a rilassarsi e non sostituisce cure o visite.']];
 } elseif ($tipo === 'zone') {
@@ -37,7 +37,7 @@ if ($faq) $ld[] = ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@
 ?><!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title><?= h($tit) ?></title><?php if ($desc): ?><meta name="description" content="<?= h($desc) ?>"><?php endif ?>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123524">
-<?php if ($i['google']): ?><meta name="google-site-verification" content="<?= h($i['google']) ?>"><?php endif ?><?php if ($i['esempio'] || !$tipo): ?><meta name="robots" content="noindex"><?php endif ?>
+<?php if ($i['google']): ?><meta name="google-site-verification" content="<?= h($i['google']) ?>"><?php endif ?><?php if ($i['nascosto'] || !$tipo): ?><meta name="robots" content="noindex"><?php endif ?>
 <?php if ($tipo): ?><link rel="canonical" href="<?= h($url) ?>"><meta property="og:title" content="<?= h($tit) ?>"><meta property="og:description" content="<?= h($desc) ?>"><meta property="og:url" content="<?= h($url) ?>"><meta property="og:image" content="<?= base() ?>/img/banner.jpg"><meta property="og:locale" content="it_IT"><script type="application/ld+json"><?= $j(['@context' => 'https://schema.org', '@graph' => $ld]) ?></script><?php endif ?>
 <link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="<?= ver('assets/site.css') ?>"></head><body class="guida-p">
 <header class="capo"><div class="top"><a href="./"><b><?= h($i['nome']) ?></b></a><a href="c.php"><?= icona('io') ?>Entra</a></div>

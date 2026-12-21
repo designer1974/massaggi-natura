@@ -7,8 +7,8 @@ ini_set('display_errors', '0');
 
 // Impronta della chiave monouso per creare la prima password dell'admin (la chiave non è nel codice).
 const CHIAVE_PRIMO_ACCESSO = '649ee4e43df187efceeccdb98e4ea463725cf09f4e4aec7fd985f539d4cf834d';
-const TITOLO = 'Massaggi a domicilio a Ravenna e provincia, solo per donne';
-const DESCRIZIONE = 'Massaggio rilassante, schiena, collo, gambe e piedi a casa tua, a Ravenna, Faenza, Lugo, Cervia e in tutta la provincia. Solo per donne. Prenota online.';
+const TITOLO = 'Massaggi a domicilio Ravenna | Massaggiatrice per donne';
+const DESCRIZIONE = 'Massaggiatrice a domicilio per donne a Ravenna, Faenza, Lugo, Cervia e provincia: massaggio rilassante, decontratturante, cervicale e gambe. Prenota online.';
 const GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
 const MESI = ['', 'gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 const COMUNI = ['Ravenna', 'Alfonsine', 'Bagnacavallo', 'Bagnara di Romagna', 'Brisighella', 'Casola Valsenio', 'Castel Bolognese', 'Cervia', 'Conselice', 'Cotignola', 'Faenza', 'Fusignano', 'Lugo', 'Massa Lombarda', 'Riolo Terme', 'Russi', 'Sant’Agata sul Santerno', 'Solarolo'];
@@ -46,17 +46,17 @@ function adesso(): string { return date('Y-m-d H:i'); }
 function predefinite(): array {
     $g = [['09:00', '13:00'], ['15:00', '19:00']];
     return [
-        'nome' => 'Massaggi a Ravenna', 'telefono' => '393713185979', 'instagram' => '', 'facebook' => '', 'google' => '', 'ga4' => '', 'titolo' => '', 'descrizione' => '', 'esempio' => true,
+        'nome' => 'Massaggi a Ravenna', 'telefono' => '393713185979', 'instagram' => '', 'facebook' => '', 'nascosto' => false, 'google' => '', 'ga4' => '', 'titolo' => '', 'descrizione' => '', 'esempio' => true,
         'orari' => [[], $g, $g, $g, $g, $g, [['09:00', '13:00']]], 'chiuso' => ['2026-12-25', '2026-12-26', '2027-01-01', '2027-01-06'],
         'insegna' => 'auto', 'pausa' => 30, 'giorni' => 30, 'premio' => 'un massaggio da 30 minuti in omaggio',
         'servizi' => [
-            ['id' => 'schiena', 'nome' => 'Schiena e spalle', 'testo' => 'Manovre lente e profonde su dorso, spalle e parte bassa della schiena.', 'zone' => ['schiena', 'spalle', 'lombari'], 'prezzi' => [[45, 45], [60, 55]], 'parole' => 'dorso tensione rigidità contratto decontratturante muscoli duri postura ufficio scrivania computer peso'],
-            ['id' => 'collo', 'nome' => 'Collo e spalle', 'testo' => 'Breve e mirato, anche da sedute. Adatto a chi passa ore davanti allo schermo.', 'zone' => ['testa', 'collo', 'spalle'], 'prezzi' => [[30, 30]], 'parole' => 'cervicale nuca testa trapezio ufficio computer telefono pausa veloce seduta sedia'],
-            ['id' => 'rilassante', 'nome' => 'Rilassante', 'testo' => 'Tutto il corpo, pressione leggera, olio tiepido e nessuna fretta.', 'zone' => ['testa', 'collo', 'spalle', 'schiena', 'lombari', 'braccia', 'mani', 'gambe', 'piedi'], 'prezzi' => [[60, 55], [90, 75]], 'parole' => 'relax stress sonno dormire riposo antistress olio intero completo regalo stanchezza ansia corpo'],
-            ['id' => 'gambe', 'nome' => 'Gambe leggere', 'testo' => 'Movimenti dolci dal piede verso l’alto, per chi sta molto in piedi.', 'zone' => ['gambe', 'piedi'], 'prezzi' => [[45, 45]], 'parole' => 'pesanti gonfie drenante polpacci cosce caviglie ginocchia stanche lavoro estate'],
-            ['id' => 'piedi', 'nome' => 'Piedi', 'testo' => 'Pressioni su pianta, tallone e caviglia. Si resta vestite.', 'zone' => ['piedi'], 'prezzi' => [[30, 30]], 'parole' => 'plantare riflessologia tallone pianta caviglia camminare vestite'],
-            ['id' => 'sport', 'nome' => 'Dopo lo sport', 'testo' => 'Ritmo più energico su gambe, braccia e schiena dopo l’allenamento.', 'zone' => ['gambe', 'braccia', 'schiena', 'lombari'], 'prezzi' => [[60, 60]], 'parole' => 'sportivo corsa bici calcio palestra tennis padel maratona muscoli allenamento atleta polpacci'],
-            ['id' => 'terza-eta', 'nome' => 'Dolce, per la terza età', 'testo' => 'Tocco delicato e tempi calmi, in poltrona o a letto, anche con un familiare presente.', 'zone' => ['mani', 'braccia', 'gambe', 'piedi', 'spalle'], 'prezzi' => [[30, 30], [45, 40]], 'parole' => 'anziana anziane nonna mamma suocera zia delicato leggero mani casa domicilio regalo'],
+            ['id' => 'schiena', 'url' => 'massaggio-decontratturante-ravenna', 'nome' => 'Decontratturante schiena e spalle', 'testo' => 'Massaggio decontratturante con manovre lente e profonde su dorso, spalle e zona lombare, per sciogliere tensioni e muscoli contratti.', 'zone' => ['schiena', 'spalle', 'lombari'], 'prezzi' => [[45, 45], [60, 55]], 'parole' => 'dorso tensione rigidità contratto decontratturante muscoli duri postura ufficio scrivania computer peso'],
+            ['id' => 'collo', 'url' => 'massaggio-cervicale-ravenna', 'nome' => 'Cervicale, collo e spalle', 'testo' => 'Massaggio breve e mirato a collo, nuca e trapezio, anche da sedute. Per chi passa ore al computer o al telefono.', 'zone' => ['testa', 'collo', 'spalle'], 'prezzi' => [[30, 30]], 'parole' => 'cervicale nuca testa trapezio ufficio computer telefono pausa veloce seduta sedia'],
+            ['id' => 'rilassante', 'url' => 'massaggio-rilassante-ravenna', 'nome' => 'Rilassante antistress', 'testo' => 'Massaggio rilassante su tutto il corpo, con olio tiepido, pressione leggera e nessuna fretta. Contro stress e stanchezza.', 'zone' => ['testa', 'collo', 'spalle', 'schiena', 'lombari', 'braccia', 'mani', 'gambe', 'piedi'], 'prezzi' => [[60, 55], [90, 75]], 'parole' => 'relax stress sonno dormire riposo antistress olio intero completo regalo stanchezza ansia corpo'],
+            ['id' => 'gambe', 'url' => 'massaggio-drenante-gambe-ravenna', 'nome' => 'Drenante, gambe leggere', 'testo' => 'Massaggio drenante con movimenti dolci dal piede verso l’alto, per gambe pesanti e gonfie e per chi sta molto in piedi.', 'zone' => ['gambe', 'piedi'], 'prezzi' => [[45, 45]], 'parole' => 'pesanti gonfie drenante polpacci cosce caviglie ginocchia stanche lavoro estate'],
+            ['id' => 'piedi', 'url' => 'massaggio-piedi-ravenna', 'nome' => 'Massaggio ai piedi', 'testo' => 'Pressioni su pianta, tallone e caviglia, ispirate alla riflessologia. Si resta vestite.', 'zone' => ['piedi'], 'prezzi' => [[30, 30]], 'parole' => 'plantare riflessologia tallone pianta caviglia camminare vestite'],
+            ['id' => 'sport', 'url' => 'massaggio-sportivo-ravenna', 'nome' => 'Sportivo, dopo l’allenamento', 'testo' => 'Massaggio sportivo con ritmo più energico su gambe, braccia e schiena, dopo corsa, palestra o partita.', 'zone' => ['gambe', 'braccia', 'schiena', 'lombari'], 'prezzi' => [[60, 60]], 'parole' => 'sportivo corsa bici calcio palestra tennis padel maratona muscoli allenamento atleta polpacci'],
+            ['id' => 'terza-eta', 'url' => 'massaggio-anziani-domicilio-ravenna', 'nome' => 'Dolce, per la terza età', 'testo' => 'Tocco delicato e tempi calmi, in poltrona o a letto, anche con un familiare presente.', 'zone' => ['mani', 'braccia', 'gambe', 'piedi', 'spalle'], 'prezzi' => [[30, 30], [45, 40]], 'parole' => 'anziana anziane nonna mamma suocera zia delicato leggero mani casa domicilio regalo'],
         ],
     ];
 }
@@ -186,9 +186,11 @@ function chiusure(): array {
     $o = date('Y-m-d'); $f = date('Y-m-d', strtotime('+60 day')); $or = imp()['orari'];
     return array_map(fn($g) => date('j', strtotime($g)) . ' ' . MESI[(int)date('n', strtotime($g))], array_values(array_filter(imp()['chiuso'], fn($g) => $g >= $o && $g <= $f && !empty($or[(int)date('w', strtotime($g))]))));
 }
+// Accorcia a fine parola, per le descrizioni di Google.
+function taglia(string $t, int $max = 158): string { if (mb_strlen($t) <= $max) return $t; $t = mb_substr($t, 0, $max - 1); return rtrim(mb_substr($t, 0, (int)mb_strrpos($t, ' ')), ' ,.;:') . '…'; }
 function slugify(string $s): string { return trim(preg_replace('/[^a-z0-9]+/', '-', strtolower(strtr($s, ['’' => '-', 'à' => 'a', 'è' => 'e', 'é' => 'e', 'ì' => 'i', 'ò' => 'o', 'ù' => 'u', 'À' => 'a', 'È' => 'e']))), '-'); }
 function slugComune(string $c): string { return 'massaggi-' . slugify($c); }
-function slugServizio(array $s): string { return 'massaggio-' . $s['id']; }
+function slugServizio(array $s): string { return $s['url'] ?? ('massaggio-' . $s['id']); }
 // Banner cookie e Google Analytics: il codice parte solo dopo il consenso.
 function analytics(): string {
     $g = imp()['ga4']; if (!$g) return '';
