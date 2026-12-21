@@ -201,8 +201,11 @@ const FOTO = [
     'cervicale' => ['massaggio-cervicale-a-domicilio-ravenna', 'Massaggio cervicale a domicilio: la massaggiatrice tratta collo e nuca di una donna sdraiata sotto una coperta', 'Massaggio cervicale, sdraiata e coperta'],
     'lettino' => ['massaggio-rilassante-lettino-a-domicilio', 'Massaggio rilassante a domicilio su lettino portatile, donna coperta da asciugamani bianchi', 'Massaggio rilassante sul lettino portatile'],
     'schiena' => ['massaggio-decontratturante-schiena-ravenna', 'Massaggio decontratturante alla schiena e alle spalle per donne, a domicilio in provincia di Ravenna', 'Massaggio decontratturante alla schiena'],
+    'anziani-letto' => ['massaggio-anziani-a-letto-domicilio-ravenna', 'Massaggio dolce alla schiena per una signora anziana sdraiata sul suo letto, a domicilio a Ravenna', 'Massaggio dolce a letto, per la terza età'],
+    'anziani-seduta' => ['massaggio-spalle-anziana-a-domicilio', 'Massaggiatrice a domicilio massaggia le spalle di una signora anziana seduta sul bordo del letto', 'Massaggio alle spalle, seduta sul letto'],
+    'anziani-divano' => ['massaggio-dolce-terza-eta-a-domicilio-ravenna', 'Massaggio dolce a domicilio per la terza età: signora anziana seduta sul divano con la massaggiatrice alle spalle', 'Massaggio per la terza età, seduta sul divano'],
 ];
-const FOTO_SERVIZIO = ['schiena' => 'schiena', 'collo' => 'cervicale', 'rilassante' => 'lettino', 'gambe' => 'lettino', 'piedi' => 'spalle', 'sport' => 'schiena', 'terza-eta' => 'cervicale'];
+const FOTO_SERVIZIO = ['schiena' => 'schiena', 'collo' => 'cervicale', 'rilassante' => 'lettino', 'gambe' => 'lettino', 'piedi' => 'spalle', 'sport' => 'schiena', 'terza-eta' => 'anziani-letto'];
 function fotoUrl(string $k): string { return base() . '/img/foto/' . FOTO[$k][0] . '.jpg'; }
 function foto(string $k, bool $prima = false, bool $didascalia = true): string {
     [$f, $alt, $cap] = FOTO[$k]; $p = 'img/foto/' . $f;
