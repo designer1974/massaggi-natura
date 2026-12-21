@@ -14,7 +14,8 @@ $faq = []; $link = './#prenota';
 if ($com) {
     [$testo, $fraz, $vic] = $L[$com]; $a = preg_match('/^A/', $com) ? 'ad' : 'a'; $link = './?comune=' . rawurlencode($com) . '#prenota';
     $tit = mb_strlen($com) > 10 ? "Massaggi a domicilio $a $com per donne" : "Massaggiatrice a domicilio $a $com | Massaggi per donne"; $h1 = "Massaggi a domicilio $a $com";
-    $desc = taglia("Massaggiatrice a domicilio $a $com, solo per donne: massaggio rilassante, decontratturante, cervicale e drenante. Prenota online.");
+    $fr = implode(', ', array_slice(array_map('trim', explode(',', $fraz)), 0, 2));
+    $desc = taglia("Massaggiatrice donna a domicilio $a $com" . ($fr ? " e frazioni ($fr)" : '') . ": massaggio rilassante, decontratturante e cervicale, solo per donne.");
     $faq = [["Vieni anche nelle frazioni di $com?", $fraz ? "Sì. Tra le altre: $fraz." : 'Sì, vengo in tutto il territorio del comune.'], ["Come prenoto un massaggio $a $com?", 'Scegli il massaggio, poi giorno e ora dal calendario. Ricevi la conferma su WhatsApp.']];
 } elseif ($sv) {
     $link = './?massaggio=' . rawurlencode($sv['id']) . '#prenota'; $n = mb_strtolower(mb_substr($sv['nome'], 0, 1)) . mb_substr($sv['nome'], 1);
@@ -46,7 +47,7 @@ if ($faq) $ld[] = ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@
 <?php if ($com): ?>
 <section class="sec"><p class="grande"><?= h($testo) ?></p><?php if ($fraz): ?><h2 style="margin-top:34px">Le zone di <?= h($com) ?></h2><p class="com"><?= h($fraz) ?>.</p><?php endif ?></section>
 <?php elseif ($sv): $tutto = count($sv['zone']) === 9; ?>
-<section class="sec"><p class="grande"><?= h($sv['testo']) ?></p><?php if ($sv['zone']): ?><h2 style="margin-top:34px">Le zone del corpo</h2><p class="com"><?= $tutto ? 'Tutto il corpo, dalla testa ai piedi' : h(ucfirst(implode(', ', $sv['zone']))) ?>.</p><?php endif ?><h2 style="margin-top:34px">Durata e prezzo</h2><p class="com"><?= h($prezzi($sv)) ?></p></section>
+<section class="sec"><p class="grande"><?= h($sv['testo']) ?></p><?php if (isset(CHIAVI[$sv['id']])): ?><p style="margin-top:16px;max-width:62ch"><?= h(CHIAVI[$sv['id']]) ?></p><?php endif ?><?php if ($sv['zone']): ?><h2 style="margin-top:34px">Le zone del corpo</h2><p class="com"><?= $tutto ? 'Tutto il corpo, dalla testa ai piedi' : h(ucfirst(implode(', ', $sv['zone']))) ?>.</p><?php endif ?><h2 style="margin-top:34px">Durata e prezzo</h2><p class="com"><?= h($prezzi($sv)) ?></p></section>
 <?php elseif ($tipo === 'terapia'): ?>
 <section class="sec testo-l"><p class="grande">Molte persone cercano “massaggio terapeutico” quando sono tese o stanche. Sono due cose diverse, ed è giusto saperlo prima di prenotare.</p>
 <h2>Massaggio terapeutico</h2><p>Serve a trattare un disturbo o a recuperare dopo un infortunio. Fa parte delle cure e lo esegue un professionista sanitario abilitato, come il fisioterapista, spesso su indicazione del medico.</p>
@@ -56,7 +57,7 @@ if ($faq) $ld[] = ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@
 <section class="sec"><?php foreach (COMUNI as $c): ?><div class="riga"><h3><a href="<?= slugComune($c) ?>"><?= h($c) ?></a></h3><?php if ($L[$c][1]): ?><p class="nota" style="margin-top:4px"><?= h($L[$c][1]) ?></p><?php endif ?></div><?php endforeach ?></section>
 <?php endif ?>
 <?php if ($tipo && $tipo !== 'zone'): ?>
-<section class="sec"><h2><?= $sv ? 'Gli altri massaggi' : 'I massaggi' ?></h2><?php foreach ($i['servizi'] as $s) if ($s !== $sv): ?><div class="riga"><h3><a href="<?= h(slugServizio($s)) ?>"><?= h($s['nome']) ?></a></h3><p style="margin-top:4px"><?= h($s['testo']) ?><br><b><?= h($prezzi($s)) ?></b></p></div><?php endif ?><?php if ($i['esempio']): ?><p class="nota">Massaggi e prezzi sono di esempio.</p><?php endif ?></section>
+<section class="sec"><h2><?= $sv ? 'Gli altri massaggi' : 'I massaggi' ?></h2><?php foreach ($i['servizi'] as $s) if ($s !== $sv): ?><div class="riga"><h3><a href="<?= h(slugServizio($s)) ?>"><?= h($s['nome']) ?><?= $com ? ' ' . $a . ' ' . h($com) : '' ?></a></h3><p style="margin-top:4px"><?= h($s['testo']) ?><br><b><?= h($prezzi($s)) ?></b></p></div><?php endif ?><?php if ($i['esempio']): ?><p class="nota">Massaggi e prezzi sono di esempio.</p><?php endif ?></section>
 <section class="sec"><h2 style="margin-bottom:12px">Domande</h2><?php foreach ($faq as $f): ?><details open><summary><?= h($f[0]) ?></summary><p><?= h($f[1]) ?></p></details><?php endforeach ?></section>
 <section class="sec"><h2><?= $com ? 'Vengo anche qui vicino' : 'Dove vengo' ?></h2><p class="luoghi"><?php foreach ($com ? $vic : COMUNI as $c) echo '<a href="' . slugComune($c) . '">' . h($c) . '</a>' ?><a href="massaggi-provincia-di-ravenna">Tutta la provincia</a></p></section>
 <?php endif ?></main>

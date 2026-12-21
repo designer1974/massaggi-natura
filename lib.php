@@ -196,6 +196,15 @@ function analytics(): string {
     $g = imp()['ga4']; if (!$g) return '';
     return '<div class="cookie" id="cookie" hidden role="dialog" aria-labelledby="ck-t"><p id="ck-t"><b>Cookie</b> Usiamo Google Analytics per capire come viene usato il sito, solo se accetti. <a href="privacy.php#cookie">Dettagli</a></p><div><button class="btn vuoto" data-ck="no">Rifiuta</button><button class="btn" data-ck="si">Accetta</button></div></div><script src="' . ver('assets/consenso.js') . '" data-ga="' . h($g) . '" defer></script>';
 }
+const CHIAVI = [
+    'schiena' => 'Per chi cerca un massaggio alla schiena a domicilio: schiena rigida dopo il lavoro, spalle contratte, zona lombare tesa. È il massaggio decontratturante più richiesto da chi passa la giornata in piedi o alla scrivania.',
+    'collo' => 'Lo cerchi come massaggio cervicale, massaggio al collo o alle spalle? È questo. Bastano 30 minuti, anche in pausa pranzo o la sera, seduta su una sedia di casa tua.',
+    'rilassante' => 'Il classico massaggio rilassante total body con olio: antistress, per dormire meglio e staccare la testa. È anche un bel regalo per una mamma, un’amica o una sorella.',
+    'gambe' => 'Per chi cerca un massaggio drenante o un massaggio per gambe pesanti, gonfie o stanche: movimenti lenti e leggeri, soprattutto d’estate o dopo tante ore in piedi.',
+    'piedi' => 'Per chi cerca un massaggio ai piedi o un trattamento ispirato alla riflessologia plantare, senza spogliarsi. Rilassa dopo una giornata in piedi o con le scarpe strette.',
+    'sport' => 'Massaggio sportivo a domicilio per chi corre, va in bici, in palestra o gioca a padel: ritmo più deciso per i muscoli stanchi dopo l’allenamento o una gara.',
+    'terza-eta' => 'Massaggio a domicilio per anziane: per una mamma o una nonna che esce poco di casa. Tocco leggero, sulla sua poltrona o sul suo letto, senza fretta.',
+];
 const FOTO = [
     'spalle' => ['massaggio-spalle-a-domicilio-ravenna', 'Massaggiatrice a domicilio a Ravenna fa un massaggio alle spalle a una donna seduta sul divano di casa', 'Massaggio a spalle e collo, sul divano di casa'],
     'cervicale' => ['massaggio-cervicale-a-domicilio-ravenna', 'Massaggio cervicale a domicilio: la massaggiatrice tratta collo e nuca di una donna sdraiata sotto una coperta', 'Massaggio cervicale, sdraiata e coperta'],
