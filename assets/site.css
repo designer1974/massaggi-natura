@@ -98,3 +98,5 @@ dialog[open]{animation:su .28s cubic-bezier(.2,.8,.2,1)}@keyframes su{from{trans
 .galleria{display:grid;grid-template-columns:1fr;gap:14px;margin-top:20px}@media(min-width:640px){.galleria{grid-template-columns:1fr 1fr}}
 .foto{margin:0}.foto img{display:block;width:100%;height:auto;aspect-ratio:1200/670;object-fit:cover;border-radius:16px;background:var(--rugiada)}.foto figcaption{margin-top:7px;font-size:.88rem;color:#4b6247}
 .foto-p{padding-top:6px;padding-bottom:0}.foto-p .foto{max-width:760px}
+
+.logo{display:inline-flex;align-items:center;gap:9px;color:#fff;line-height:1}.logo svg{width:34px;height:34px;flex:none}.logo b{display:block;font:400 23px var(--tit);letter-spacing:.01em}.logo small{display:block;margin-top:3px;font-size:12px;opacity:.82;letter-spacing:.02em}

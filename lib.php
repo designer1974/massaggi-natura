@@ -7,8 +7,8 @@ ini_set('display_errors', '0');
 
 // Impronta della chiave monouso per creare la prima password dell'admin (la chiave non è nel codice).
 const CHIAVE_PRIMO_ACCESSO = '649ee4e43df187efceeccdb98e4ea463725cf09f4e4aec7fd985f539d4cf834d';
-const TITOLO = 'Massaggi a domicilio Ravenna | Massaggiatrice per donne';
-const DESCRIZIONE = 'Massaggiatrice a domicilio per donne a Ravenna, Faenza, Lugo, Cervia e provincia: massaggio rilassante, decontratturante, cervicale e gambe. Prenota online.';
+const TITOLO = 'New Life Massaggi a domicilio Ravenna | Per donne';
+const DESCRIZIONE = 'New Life, massaggiatrice a domicilio per donne a Ravenna, Faenza, Lugo, Cervia e provincia: massaggio rilassante, decontratturante e cervicale. Prenota online.';
 const GIORNI = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
 const MESI = ['', 'gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
 const COMUNI = ['Ravenna', 'Alfonsine', 'Bagnacavallo', 'Bagnara di Romagna', 'Brisighella', 'Casola Valsenio', 'Castel Bolognese', 'Cervia', 'Conselice', 'Cotignola', 'Faenza', 'Fusignano', 'Lugo', 'Massa Lombarda', 'Riolo Terme', 'Russi', 'Sant’Agata sul Santerno', 'Solarolo'];
@@ -46,7 +46,7 @@ function adesso(): string { return date('Y-m-d H:i'); }
 function predefinite(): array {
     $g = [['09:00', '13:00'], ['15:00', '19:00']];
     return [
-        'nome' => 'Massaggi a Ravenna', 'telefono' => '393713185979', 'instagram' => '', 'facebook' => '', 'nascosto' => false, 'google' => '', 'ga4' => '', 'titolo' => '', 'descrizione' => '', 'esempio' => true,
+        'nome' => 'New Life', 'telefono' => '393713185979', 'instagram' => '', 'facebook' => '', 'nascosto' => false, 'google' => '', 'ga4' => '', 'titolo' => '', 'descrizione' => '', 'esempio' => true,
         'orari' => [[], $g, $g, $g, $g, $g, [['09:00', '13:00']]], 'chiuso' => ['2026-12-25', '2026-12-26', '2027-01-01', '2027-01-06'],
         'insegna' => 'auto', 'pausa' => 30, 'giorni' => 30, 'premio' => 'un massaggio da 30 minuti in omaggio',
         'servizi' => [
@@ -62,7 +62,7 @@ function predefinite(): array {
 }
 function imp(): array {
     static $i = null;
-    if ($i === null) { $v = q("SELECT v FROM imp WHERE k='sito'")->fetchColumn(); $i = array_merge(predefinite(), $v ? json_decode($v, true) : []); if (!$i['telefono']) $i['telefono'] = predefinite()['telefono']; }
+    if ($i === null) { $v = q("SELECT v FROM imp WHERE k='sito'")->fetchColumn(); $i = array_merge(predefinite(), $v ? json_decode($v, true) : []); if (!$i['telefono']) $i['telefono'] = predefinite()['telefono']; if (in_array($i['nome'], ['', 'Massaggi a Ravenna'], true)) $i['nome'] = 'New Life'; }
     return $i;
 }
 function scriviImp(string $k, string $v): void { q('INSERT INTO imp(k,v) VALUES(?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v', [$k, $v]); }
@@ -220,5 +220,9 @@ function foto(string $k, bool $prima = false, bool $didascalia = true): string {
     [$f, $alt, $cap] = FOTO[$k]; $p = 'img/foto/' . $f;
     return '<figure class="foto"><picture><source type="image/webp" srcset="' . $p . '-640.webp 640w, ' . $p . '-1200.webp 1200w" sizes="(min-width:900px) 440px, 92vw"><img src="' . $p . '.jpg" alt="' . h($alt) . '" width="1200" height="670"' . ($prima ? ' fetchpriority="high"' : ' loading="lazy"') . ' decoding="async"></picture>' . ($didascalia ? '<figcaption>' . h($cap) . '</figcaption>' : '') . '</figure>';
 }
+function logo(): string {
+    return '<span class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#7fbf3f"/><stop offset="1" stop-color="#d4f07a"/></linearGradient></defs><path d="M20 37V21" stroke="#b9e06a" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M20 22C19 12 12 7 4 7c0 9 6 15 16 15z" fill="url(#lg)"/><path d="M20 19c1-9 7-14 16-14 0 9-6 14-16 14z" fill="url(#lg)" opacity=".85"/></svg><span><b>' . h(imp()['nome']) . '</b><small>massaggi a Ravenna</small></span></span>';
+}
+function marchio(string $t, int $max = 60): string { return mb_strlen($t . ' | ' . imp()['nome']) <= $max ? $t . ' | ' . imp()['nome'] : $t; }
 function icona(string $n): string { return '<svg class="i' . (in_array($n, ['wa', 'ig', 'fb']) ? ' pieno' : '') . '" aria-hidden="true"><use href="assets/icone.svg#' . $n . '"/></svg>'; }
 function ver(string $f): string { return $f . '?v=' . substr(md5_file(__DIR__ . '/' . $f), 0, 8); }

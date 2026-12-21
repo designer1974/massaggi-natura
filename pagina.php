@@ -13,13 +13,13 @@ $prezzi = fn($s) => implode(', ', array_map(fn($x) => "$x[0] min $x[1] €", $s[
 $faq = []; $link = './#prenota';
 if ($com) {
     [$testo, $fraz, $vic] = $L[$com]; $a = preg_match('/^A/', $com) ? 'ad' : 'a'; $link = './?comune=' . rawurlencode($com) . '#prenota';
-    $tit = mb_strlen($com) > 10 ? "Massaggi a domicilio $a $com per donne" : "Massaggiatrice a domicilio $a $com | Massaggi per donne"; $h1 = "Massaggi a domicilio $a $com";
+    $tit = mb_strlen("Massaggi a domicilio $a $com per donne | " . $i['nome']) <= 60 ? "Massaggi a domicilio $a $com per donne | " . $i['nome'] : marchio("Massaggi a domicilio $a $com"); $h1 = "Massaggi a domicilio $a $com";
     $fr = implode(', ', array_slice(array_map('trim', explode(',', $fraz)), 0, 2));
-    $desc = taglia("Massaggiatrice donna a domicilio $a $com" . ($fr ? " e frazioni ($fr)" : '') . ": massaggio rilassante, decontratturante e cervicale, solo per donne.");
+    $desc = taglia("{$i['nome']}: massaggiatrice donna a domicilio $a $com" . ($fr ? " e frazioni ($fr)" : '') . ": massaggio rilassante, decontratturante e cervicale, solo per donne.");
     $faq = [["Vieni anche nelle frazioni di $com?", $fraz ? "Sì. Tra le altre: $fraz." : 'Sì, vengo in tutto il territorio del comune.'], ["Come prenoto un massaggio $a $com?", 'Scegli il massaggio, poi giorno e ora dal calendario. Ricevi la conferma su WhatsApp.']];
 } elseif ($sv) {
     $link = './?massaggio=' . rawurlencode($sv['id']) . '#prenota'; $n = mb_strtolower(mb_substr($sv['nome'], 0, 1)) . mb_substr($sv['nome'], 1);
-    $nn = str_starts_with($n, 'massaggio') ? ucfirst($n) : 'Massaggio ' . $n; $tit = mb_strlen($nn) > 38 ? "$nn Ravenna" : "$nn a domicilio Ravenna"; $h1 = str_starts_with($n, 'massaggio') ? ucfirst($n) : 'Massaggio ' . $n;
+    $nn = str_starts_with($n, 'massaggio') ? ucfirst($n) : 'Massaggio ' . $n; $tit = marchio(mb_strlen($nn) > 38 ? "$nn Ravenna" : "$nn a domicilio Ravenna"); $h1 = str_starts_with($n, 'massaggio') ? ucfirst($n) : 'Massaggio ' . $n;
     $desc = taglia('A domicilio a Ravenna e provincia, solo per donne. ' . $sv['testo']);
     $min = implode(' o ', array_column($sv['prezzi'], 0));
     $faq = [['Quanto dura?', "$min minuti. Scegli tu la durata quando prenoti."], ['Dove si fa?', 'A casa tua, a Ravenna e in tutti i comuni della provincia.']];
@@ -28,7 +28,7 @@ if ($com) {
     $desc = 'Che differenza c’è tra massaggio terapeutico e massaggio benessere, a chi rivolgersi a Ravenna e quando sentire prima il medico.';
     $faq = [['Fai massaggi terapeutici?', 'No. I miei sono massaggi per il benessere e il rilassamento, a domicilio e solo per donne.'], ['Ho la cervicale: posso prenotare?', 'Se il dolore è forte, nuovo o scende nel braccio, senti prima il medico. Se vuoi solo sciogliere la tensione di una giornata al computer, il massaggio collo e spalle può farti piacere.'], ['Che differenza c’è con la fisioterapia?', 'La fisioterapia fa parte delle cure: parte da una valutazione e segue un percorso. Il massaggio benessere serve a rilassarsi e non sostituisce cure o visite.']];
 } elseif ($tipo === 'zone') {
-    $tit = 'Massaggi a domicilio in provincia di Ravenna'; $h1 = 'Massaggi a domicilio in tutta la provincia di Ravenna';
+    $tit = marchio('Massaggi a domicilio in provincia di Ravenna'); $h1 = 'Massaggi a domicilio in tutta la provincia di Ravenna';
     $desc = 'Tutti i comuni della provincia di Ravenna in cui vengo a casa tua per un massaggio: da Cervia a Casola Valsenio, da Faenza ad Alfonsine. Solo per donne.';
 } else { $tit = $h1 = 'Pagina non trovata'; $desc = ''; }
 $url = base() . '/' . $p; $j = fn($x) => json_encode($x, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
@@ -41,7 +41,7 @@ if ($faq) $ld[] = ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@
 <?php if ($i['google']): ?><meta name="google-site-verification" content="<?= h($i['google']) ?>"><?php endif ?><?php if ($i['nascosto'] || !$tipo): ?><meta name="robots" content="noindex"><?php endif ?>
 <?php if ($tipo): ?><link rel="canonical" href="<?= h($url) ?>"><meta property="og:title" content="<?= h($tit) ?>"><meta property="og:description" content="<?= h($desc) ?>"><meta property="og:url" content="<?= h($url) ?>"><meta property="og:image" content="<?= fotoUrl($fk) ?>"><meta property="og:locale" content="it_IT"><script type="application/ld+json"><?= $j(['@context' => 'https://schema.org', '@graph' => $ld]) ?></script><?php endif ?>
 <link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="<?= ver('assets/site.css') ?>"></head><body class="guida-p">
-<header class="capo"><div class="top"><a href="./"><b><?= h($i['nome']) ?></b></a><a href="c.php"><?= icona('io') ?>Entra</a></div>
+<header class="capo"><div class="top"><a href="./" aria-label="<?= h($i['nome']) ?>, pagina iniziale"><?= logo() ?></a><a href="c.php"><?= icona('io') ?>Entra</a></div>
 <div class="capo-t"><h1><?= h($h1) ?></h1><p class="per"><?= $tipo ? h($desc) : 'L’indirizzo non esiste più o è scritto male.' ?></p><p class="cta"><a class="btn lucido" href="<?= h($tipo ? $link : './') ?>"><?= $tipo ? icona('cal') . 'Vedi gli orari liberi' : 'Vai alla pagina iniziale' ?></a></p></div></header><div class="prato"></div><?php if ($com || $sv): ?><div class="sec foto-p"><?= foto($fk, true) ?></div><?php endif ?>
 <main>
 <?php if ($com): ?>
