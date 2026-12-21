@@ -2,9 +2,9 @@
 // Pagine per chi cerca su Google: comuni, singoli massaggi, differenza tra terapia e benessere.
 require __DIR__ . '/lib.php';
 $i = imp(); $p = (string)($_GET['p'] ?? ''); $L = require __DIR__ . '/luoghi.php';
-$com = null; $sv = null; $tipo = '';
+$com = null; $sv = null; $tipo = ''; $fk = 'spalle';
 foreach (COMUNI as $c) if ($p === slugComune($c)) { $com = $c; $tipo = 'comune'; }
-foreach ($i['servizi'] as $s) if ($p === slugServizio($s)) { $sv = $s; $tipo = 'servizio'; }
+foreach ($i['servizi'] as $s) if ($p === slugServizio($s)) { $sv = $s; $tipo = 'servizio'; $fk = FOTO_SERVIZIO[$s['id']] ?? 'spalle'; }
 if ($p === 'massaggio-terapeutico-ravenna') $tipo = 'terapia';
 if ($p === 'massaggi-provincia-di-ravenna') $tipo = 'zone';
 if (!$tipo) { http_response_code(404); intestazioni(true); }
@@ -32,16 +32,16 @@ if ($com) {
 } else { $tit = $h1 = 'Pagina non trovata'; $desc = ''; }
 $url = base() . '/' . $p; $j = fn($x) => json_encode($x, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
 $ld = [['@type' => 'BreadcrumbList', 'itemListElement' => [['@type' => 'ListItem', 'position' => 1, 'name' => $i['nome'], 'item' => base() . '/'], ['@type' => 'ListItem', 'position' => 2, 'name' => $h1, 'item' => $url]]]];
-if ($com || $sv) $ld[] = ['@type' => 'Service', 'name' => $h1, 'description' => $desc, 'serviceType' => 'Massaggio benessere a domicilio', 'url' => $url, 'provider' => ['@type' => 'HealthAndBeautyBusiness', '@id' => base() . '/#attivita', 'name' => $i['nome'], 'url' => base() . '/'], 'areaServed' => $com ? ['@type' => 'City', 'name' => $com] : ['@type' => 'AdministrativeArea', 'name' => 'Provincia di Ravenna']] + ($sv && !$i['esempio'] ? ['offers' => array_map(fn($x) => ['@type' => 'Offer', 'name' => "$x[0] minuti", 'price' => $x[1], 'priceCurrency' => 'EUR'], $sv['prezzi'])] : []);
+if ($com || $sv) $ld[] = ['@type' => 'Service', 'name' => $h1, 'description' => $desc, 'serviceType' => 'Massaggio benessere a domicilio', 'url' => $url, 'image' => fotoUrl($fk), 'provider' => ['@type' => 'HealthAndBeautyBusiness', '@id' => base() . '/#attivita', 'name' => $i['nome'], 'url' => base() . '/'], 'areaServed' => $com ? ['@type' => 'City', 'name' => $com] : ['@type' => 'AdministrativeArea', 'name' => 'Provincia di Ravenna']] + ($sv && !$i['esempio'] ? ['offers' => array_map(fn($x) => ['@type' => 'Offer', 'name' => "$x[0] minuti", 'price' => $x[1], 'priceCurrency' => 'EUR'], $sv['prezzi'])] : []);
 if ($faq) $ld[] = ['@type' => 'FAQPage', 'mainEntity' => array_map(fn($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]], $faq)];
 ?><!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><title><?= h($tit) ?></title><?php if ($desc): ?><meta name="description" content="<?= h($desc) ?>"><?php endif ?>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123524">
 <?php if ($i['google']): ?><meta name="google-site-verification" content="<?= h($i['google']) ?>"><?php endif ?><?php if ($i['nascosto'] || !$tipo): ?><meta name="robots" content="noindex"><?php endif ?>
-<?php if ($tipo): ?><link rel="canonical" href="<?= h($url) ?>"><meta property="og:title" content="<?= h($tit) ?>"><meta property="og:description" content="<?= h($desc) ?>"><meta property="og:url" content="<?= h($url) ?>"><meta property="og:image" content="<?= base() ?>/img/banner.jpg"><meta property="og:locale" content="it_IT"><script type="application/ld+json"><?= $j(['@context' => 'https://schema.org', '@graph' => $ld]) ?></script><?php endif ?>
+<?php if ($tipo): ?><link rel="canonical" href="<?= h($url) ?>"><meta property="og:title" content="<?= h($tit) ?>"><meta property="og:description" content="<?= h($desc) ?>"><meta property="og:url" content="<?= h($url) ?>"><meta property="og:image" content="<?= fotoUrl($fk) ?>"><meta property="og:locale" content="it_IT"><script type="application/ld+json"><?= $j(['@context' => 'https://schema.org', '@graph' => $ld]) ?></script><?php endif ?>
 <link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="<?= ver('assets/site.css') ?>"></head><body class="guida-p">
 <header class="capo"><div class="top"><a href="./"><b><?= h($i['nome']) ?></b></a><a href="c.php"><?= icona('io') ?>Entra</a></div>
-<div class="capo-t"><h1><?= h($h1) ?></h1><p class="per"><?= $tipo ? h($desc) : 'L’indirizzo non esiste più o è scritto male.' ?></p><p class="cta"><a class="btn lucido" href="<?= h($tipo ? $link : './') ?>"><?= $tipo ? icona('cal') . 'Vedi gli orari liberi' : 'Vai alla pagina iniziale' ?></a></p></div></header><div class="prato"></div>
+<div class="capo-t"><h1><?= h($h1) ?></h1><p class="per"><?= $tipo ? h($desc) : 'L’indirizzo non esiste più o è scritto male.' ?></p><p class="cta"><a class="btn lucido" href="<?= h($tipo ? $link : './') ?>"><?= $tipo ? icona('cal') . 'Vedi gli orari liberi' : 'Vai alla pagina iniziale' ?></a></p></div></header><div class="prato"></div><?php if ($com || $sv): ?><div class="sec foto-p"><?= foto($fk, true) ?></div><?php endif ?>
 <main>
 <?php if ($com): ?>
 <section class="sec"><p class="grande"><?= h($testo) ?></p><?php if ($fraz): ?><h2 style="margin-top:34px">Le zone di <?= h($com) ?></h2><p class="com"><?= h($fraz) ?>.</p><?php endif ?></section>

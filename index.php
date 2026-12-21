@@ -3,7 +3,7 @@ require __DIR__ . '/lib.php';
 intestazioni();
 $i = imp(); $in = insegna(); $io = clienteOra();
 $dati = ['comuni' => array_map(fn($c) => [$c, slugComune($c)], COMUNI), 'servizi' => $i['servizi'], 'telefono' => $i['telefono'], 'io' => $io ? ['nome' => $io['nome'], 'comune' => $io['comune']] : null];
-$ld = ['@context' => 'https://schema.org', '@type' => 'HealthAndBeautyBusiness', '@id' => base() . '/#attivita', 'image' => base() . '/img/banner.jpg', 'name' => $i['nome'], 'url' => base() . '/', 'description' => 'Massaggi a domicilio riservati alle donne', 'areaServed' => array_map(fn($c) => ['@type' => 'City', 'name' => $c], COMUNI), 'sameAs' => array_values(array_filter([$i['instagram'], $i['facebook']]))] + ($i['telefono'] ? ['telephone' => '+' . $i['telefono']] : []);
+$ld = ['@context' => 'https://schema.org', '@type' => 'HealthAndBeautyBusiness', '@id' => base() . '/#attivita', 'image' => array_map('fotoUrl', array_keys(FOTO)), 'name' => $i['nome'], 'url' => base() . '/', 'description' => 'Massaggi a domicilio riservati alle donne', 'areaServed' => array_map(fn($c) => ['@type' => 'City', 'name' => $c], COMUNI), 'sameAs' => array_values(array_filter([$i['instagram'], $i['facebook']]))] + ($i['telefono'] ? ['telephone' => '+' . $i['telefono']] : []);
 $j = fn($x) => json_encode($x, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
 $msg = wa($i['telefono'], 'Buongiorno, vorrei informazioni sui massaggi a domicilio.');
 ?><!DOCTYPE html>
@@ -13,7 +13,7 @@ $msg = wa($i['telefono'], 'Buongiorno, vorrei informazioni sui massaggi a domici
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123524">
 <?php if ($i['google']): ?><meta name="google-site-verification" content="<?= h($i['google']) ?>"><?php endif ?>
 <?php if ($i['nascosto']): ?><meta name="robots" content="noindex">
-<?php endif ?><meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="<?= h($i['nome']) ?>"><meta property="og:url" content="<?= base() ?>/"><meta property="og:title" content="<?= h($i['titolo'] ?: TITOLO) ?>"><meta property="og:description" content="<?= h($i['descrizione'] ?: DESCRIZIONE) ?>"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="<?= base() ?>/img/banner.jpg">
+<?php endif ?><meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="<?= h($i['nome']) ?>"><meta property="og:url" content="<?= base() ?>/"><meta property="og:title" content="<?= h($i['titolo'] ?: TITOLO) ?>"><meta property="og:description" content="<?= h($i['descrizione'] ?: DESCRIZIONE) ?>"><meta name="twitter:card" content="summary_large_image"><meta property="og:image" content="<?= fotoUrl('spalle') ?>"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="670"><meta property="og:image:alt" content="<?= h(FOTO['spalle'][1]) ?>">
 <link rel="canonical" href="<?= base() ?>/"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-title" content="Massaggi">
 <link rel="stylesheet" href="<?= ver('assets/site.css') ?>">
 <script type="application/ld+json"><?= $j($ld) ?></script></head><body>
@@ -31,6 +31,7 @@ $msg = wa($i['telefono'], 'Buongiorno, vorrei informazioni sui massaggi a domici
 <section class="sec" id="massaggi"><h2 id="titm">Tutti i massaggi</h2><div class="filtri" id="durate" role="group" aria-label="Durata"></div><ul id="lista-m"></ul>
 <?php if ($i['esempio']): ?><p class="nota">Massaggi, prezzi, orari e premio sono di esempio.</p><?php endif ?></section>
 
+<section class="sec" id="foto"><h2>Il massaggio, a casa tua</h2><p style="margin-top:12px;max-width:60ch">Porto io il lettino portatile, gli asciugamani e l’olio. Se preferisci, il massaggio si fa anche sul divano o in poltrona.</p><div class="galleria"><?php foreach (array_keys(FOTO) as $k) echo foto($k) ?></div><p class="nota">Foto illustrative.</p></section>
 <section class="sec tessera"><h2>Dieci massaggi, un regalo</h2><p style="margin-top:12px;max-width:56ch">Ogni massaggio fatto aggiunge una foglia alla tua tessera. Dalla quinta ti avviso su WhatsApp. Alla decima ricevi <?= h($i['premio']) ?>.</p>
 <ul class="bolli" aria-label="Esempio di tessera con quattro foglie"><?php for ($k = 1; $k <= 10; $k++) echo '<li class="' . ($k < 5 ? 'si' : '') . ($k === 10 ? ' dono' : '') . '">' . ($k < 5 ? icona('foglia') : ($k === 10 ? icona('dono') : $k)) . '</li>' ?></ul>
 <p style="margin-top:22px"><a class="btn" href="c.php"><?= $io ? 'Apri la mia tessera' : 'Registrati con nome e numero' ?></a></p></section>

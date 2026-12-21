@@ -196,5 +196,17 @@ function analytics(): string {
     $g = imp()['ga4']; if (!$g) return '';
     return '<div class="cookie" id="cookie" hidden role="dialog" aria-labelledby="ck-t"><p id="ck-t"><b>Cookie</b> Usiamo Google Analytics per capire come viene usato il sito, solo se accetti. <a href="privacy.php#cookie">Dettagli</a></p><div><button class="btn vuoto" data-ck="no">Rifiuta</button><button class="btn" data-ck="si">Accetta</button></div></div><script src="' . ver('assets/consenso.js') . '" data-ga="' . h($g) . '" defer></script>';
 }
+const FOTO = [
+    'spalle' => ['massaggio-spalle-a-domicilio-ravenna', 'Massaggiatrice a domicilio a Ravenna fa un massaggio alle spalle a una donna seduta sul divano di casa', 'Massaggio a spalle e collo, sul divano di casa'],
+    'cervicale' => ['massaggio-cervicale-a-domicilio-ravenna', 'Massaggio cervicale a domicilio: la massaggiatrice tratta collo e nuca di una donna sdraiata sotto una coperta', 'Massaggio cervicale, sdraiata e coperta'],
+    'lettino' => ['massaggio-rilassante-lettino-a-domicilio', 'Massaggio rilassante a domicilio su lettino portatile, donna coperta da asciugamani bianchi', 'Massaggio rilassante sul lettino portatile'],
+    'schiena' => ['massaggio-decontratturante-schiena-ravenna', 'Massaggio decontratturante alla schiena e alle spalle per donne, a domicilio in provincia di Ravenna', 'Massaggio decontratturante alla schiena'],
+];
+const FOTO_SERVIZIO = ['schiena' => 'schiena', 'collo' => 'cervicale', 'rilassante' => 'lettino', 'gambe' => 'lettino', 'piedi' => 'spalle', 'sport' => 'schiena', 'terza-eta' => 'cervicale'];
+function fotoUrl(string $k): string { return base() . '/img/foto/' . FOTO[$k][0] . '.jpg'; }
+function foto(string $k, bool $prima = false, bool $didascalia = true): string {
+    [$f, $alt, $cap] = FOTO[$k]; $p = 'img/foto/' . $f;
+    return '<figure class="foto"><picture><source type="image/webp" srcset="' . $p . '-640.webp 640w, ' . $p . '-1200.webp 1200w" sizes="(min-width:900px) 440px, 92vw"><img src="' . $p . '.jpg" alt="' . h($alt) . '" width="1200" height="670"' . ($prima ? ' fetchpriority="high"' : ' loading="lazy"') . ' decoding="async"></picture>' . ($didascalia ? '<figcaption>' . h($cap) . '</figcaption>' : '') . '</figure>';
+}
 function icona(string $n): string { return '<svg class="i' . (in_array($n, ['wa', 'ig', 'fb']) ? ' pieno' : '') . '" aria-hidden="true"><use href="assets/icone.svg#' . $n . '"/></svg>'; }
 function ver(string $f): string { return $f . '?v=' . substr(md5_file(__DIR__ . '/' . $f), 0, 8); }
